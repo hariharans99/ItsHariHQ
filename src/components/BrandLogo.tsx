@@ -14,14 +14,14 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   const bgGradId = `hqGoldBg-${uid}`;
 
   const iconSizes = {
-    sm: 'h-8 w-8',
+    sm: 'h-9 w-9',
     md: 'h-10 w-10',
     lg: 'h-12 w-12',
   };
 
   const titleSizes = {
-    sm: 'text-base',
-    md: 'text-lg',
+    sm: 'text-lg sm:text-[19px]',
+    md: 'text-xl',
     lg: 'text-2xl',
   };
 
@@ -100,7 +100,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
           HARI <span className="text-gold-gradient">HQ</span>
         </span>
         {showTagline && (
-          <span className="mt-1 text-xs font-medium text-zinc-400">
+          <span className="mt-1.5 text-sm font-medium text-zinc-400">
             Create · Play · Explore
           </span>
         )}

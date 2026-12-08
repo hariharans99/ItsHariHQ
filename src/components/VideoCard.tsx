@@ -68,7 +68,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({ video, onPlay }) => {
 
       <div className="flex flex-1 flex-col justify-between gap-4 p-5">
         <div>
-          <div className="tabular-nums flex items-center justify-between gap-2 text-xs text-zinc-400">
+          <div className="tabular-nums flex items-center justify-between gap-2 text-[13px] text-zinc-400">
             <span className="truncate font-medium text-[#D4AF37]">
               {video.category}
             </span>
@@ -78,7 +78,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({ video, onPlay }) => {
             </span>
           </div>
 
-          <h3 className="font-display mt-2 line-clamp-2 text-base font-semibold leading-snug text-white transition-colors group-hover:text-[#F7E29C]">
+          <h3 className="font-display mt-2 line-clamp-2 text-[17px] font-semibold leading-snug text-white transition-colors group-hover:text-[#F7E29C]">
             <button
               type="button"
               onClick={() => onPlay(video.videoId, video.title)}
@@ -89,7 +89,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({ video, onPlay }) => {
           </h3>
         </div>
 
-        <div className="flex items-center justify-between gap-3 border-t border-white/[0.07] pt-3.5 text-xs">
+        <div className="flex items-center justify-between gap-3 border-t border-white/[0.07] pt-3.5 text-sm">
           <button
             type="button"
             onClick={() => onPlay(video.videoId, video.title)}

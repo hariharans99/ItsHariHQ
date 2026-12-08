@@ -33,17 +33,17 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenPrivacy }) =
             <a href="#home" aria-label="Back to top">
               <BrandLogo size="lg" showTagline />
             </a>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-zinc-400">
+            <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-zinc-400">
               Official home for @ItsHariHQ live streams, co-op story campaigns, competitive squads, and stream tech builds.
             </p>
           </div>
 
           {/* Navigation */}
           <div className="md:col-span-3">
-            <h3 className="text-xs font-semibold tracking-wide text-[#F7E29C]">
+            <h3 className="text-sm font-semibold tracking-wide text-[#F7E29C]">
               Navigation
             </h3>
-            <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm">
+            <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 text-[15px]">
               {siteConfig.navigation.map((item) => (
                 <li key={item.href}>
                   <a
@@ -67,7 +67,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenPrivacy }) =
 
           {/* Platforms */}
           <div className="md:col-span-4">
-            <h3 className="text-xs font-semibold tracking-wide text-[#F7E29C]">
+            <h3 className="text-sm font-semibold tracking-wide text-[#F7E29C]">
               Platforms
             </h3>
             <div className="mt-4 flex flex-wrap gap-2.5">
@@ -88,13 +88,13 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenPrivacy }) =
                 );
               })}
             </div>
-            <p className="mt-4 text-xs text-zinc-400">
+            <p className="mt-4 text-sm text-zinc-400">
               {siteConfig.brand.location} · {siteConfig.brand.languages.join(' & ')}
             </p>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/[0.08] pt-8 text-xs text-zinc-400 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/[0.08] pt-8 text-sm text-zinc-400 sm:flex-row">
           <p>
             © {new Date().getFullYear()} {siteConfig.brand.name}. All rights reserved.
           </p>

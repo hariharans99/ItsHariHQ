@@ -60,7 +60,7 @@ export const LiveStreamSection: React.FC<LiveStreamSectionProps> = ({
           />
 
           <div
-            className={`inline-flex items-center gap-2 self-start rounded-full border px-3.5 py-1.5 text-xs font-medium lg:self-auto ${
+            className={`inline-flex items-center gap-2 self-start rounded-full border px-4 py-1.5 text-sm font-medium lg:self-auto ${
               isLive
                 ? 'border-red-500/60 bg-red-500/12 text-red-200'
                 : 'border-white/12 bg-white/[0.03] text-zinc-300'
@@ -91,12 +91,12 @@ export const LiveStreamSection: React.FC<LiveStreamSectionProps> = ({
                       isLive ? 'text-red-500 animate-pulse' : 'text-[#D4AF37]'
                     }`}
                   />
-                  <span className="text-sm font-semibold text-white">
+                  <span className="text-[15px] font-semibold text-white">
                     {isLive ? 'Live YouTube Broadcast' : 'Latest Broadcast Replay'}
                   </span>
                 </div>
 
-                <span className="tabular-nums text-xs text-zinc-400">
+                <span className="tabular-nums text-sm text-zinc-400">
                   {isLive
                     ? 'Streaming live'
                     : latestVideo?.displayDate
@@ -132,7 +132,7 @@ export const LiveStreamSection: React.FC<LiveStreamSectionProps> = ({
                     <div className="absolute inset-0 bg-gradient-to-t from-[#070708] via-[#070708]/85 to-[#070708]/72" />
 
                     <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
-                      <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#070708]/85 px-3 py-1 text-xs font-medium text-zinc-200">
+                      <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#070708]/85 px-3.5 py-1 text-xs sm:text-sm font-medium text-zinc-200">
                         <span
                           className={`h-2 w-2 rounded-full ${
                             isLive ? 'bg-red-500 animate-pulse' : 'bg-zinc-400'
@@ -179,7 +179,7 @@ export const LiveStreamSection: React.FC<LiveStreamSectionProps> = ({
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] px-5 py-3.5">
-                <span className="text-xs text-zinc-400">
+                <span className="text-[13px] text-zinc-400">
                   {playerActive
                     ? activeTitle
                     : 'On-demand playback — zero background tracking until you press play'}
@@ -190,9 +190,9 @@ export const LiveStreamSection: React.FC<LiveStreamSectionProps> = ({
                     href={getYoutubeWatchUrl(activeVideoId)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F7E29C] transition-colors hover:text-white"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#F7E29C] transition-colors hover:text-white"
                   >
-                    <YouTubeIcon className="h-3.5 w-3.5" />
+                    <YouTubeIcon className="h-4 w-4" />
                     <span>Open on YouTube</span>
                   </a>
                   {kickSocial && (
@@ -202,9 +202,9 @@ export const LiveStreamSection: React.FC<LiveStreamSectionProps> = ({
                         href={kickSocial.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-300 transition-colors hover:text-white"
+                        className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-300 transition-colors hover:text-white"
                       >
-                        <KickIcon className="h-3 w-3" />
+                        <KickIcon className="h-3.5 w-3.5" />
                         <span>Kick</span>
                       </a>
                     </>
@@ -219,11 +219,11 @@ export const LiveStreamSection: React.FC<LiveStreamSectionProps> = ({
             <div className="surface-card flex h-full flex-col justify-between gap-6 rounded-xl p-6">
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#F7E29C]">
+                  <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#F7E29C]">
                     <Bell className="h-4 w-4 text-[#D4AF37]" />
                     <span>Stream cadence &amp; alerts</span>
                   </span>
-                  <span className="text-xs text-zinc-400">
+                  <span className="text-xs sm:text-sm text-zinc-400">
                     {siteConfig.brand.handle}
                   </span>
                 </div>
@@ -231,19 +231,19 @@ export const LiveStreamSection: React.FC<LiveStreamSectionProps> = ({
                 <h3 className="font-display mt-4 text-xl font-semibold text-white">
                   {siteConfig.liveStream.cadence.headline}
                 </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-zinc-300">
+                <p className="mt-2.5 text-[15px] leading-relaxed text-zinc-300">
                   {siteConfig.liveStream.cadence.summary}
                 </p>
 
                 <div className="mt-6">
-                  <span className="block text-xs font-medium text-zinc-400">
+                  <span className="block text-sm font-medium text-zinc-400">
                     Regular stream rotation
                   </span>
                   <div className="mt-2.5 flex flex-wrap gap-2">
                     {siteConfig.liveStream.cadence.rotation.map((game) => (
                       <span
                         key={game}
-                        className="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 text-xs font-medium text-zinc-200"
+                        className="rounded-md border border-white/10 bg-white/[0.03] px-3 py-1 text-[13px] font-medium text-zinc-200"
                       >
                         {game}
                       </span>
@@ -253,7 +253,7 @@ export const LiveStreamSection: React.FC<LiveStreamSectionProps> = ({
               </div>
 
               <div className="space-y-3 border-t border-white/[0.08] pt-5">
-                <p className="text-xs leading-relaxed text-zinc-400">
+                <p className="text-[13px] leading-relaxed text-zinc-400">
                   {siteConfig.liveStream.cadence.note}
                 </p>
 
@@ -263,7 +263,7 @@ export const LiveStreamSection: React.FC<LiveStreamSectionProps> = ({
                       href={discordSocial.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#D4AF37]/35 bg-[#D4AF37]/10 px-4 py-2.5 text-xs font-semibold text-[#F7E29C] transition-colors hover:border-[#F7E29C]/65 hover:bg-[#D4AF37]/18"
+                      className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#D4AF37]/35 bg-[#D4AF37]/10 px-4 py-2.5 text-sm font-semibold text-[#F7E29C] transition-colors hover:border-[#F7E29C]/65 hover:bg-[#D4AF37]/18"
                     >
                       <DiscordIcon className="h-4 w-4" />
                       <span>Get live pings on Discord</span>
@@ -273,7 +273,7 @@ export const LiveStreamSection: React.FC<LiveStreamSectionProps> = ({
                     href={siteConfig.brand.subscribeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/12 bg-white/[0.03] px-4 py-2.5 text-xs font-semibold text-zinc-200 transition-colors hover:border-white/30 hover:text-white"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/12 bg-white/[0.03] px-4 py-2.5 text-sm font-semibold text-zinc-200 transition-colors hover:border-white/30 hover:text-white"
                   >
                     <YouTubeIcon className="h-4 w-4" />
                     <span>Turn on YouTube alerts</span>

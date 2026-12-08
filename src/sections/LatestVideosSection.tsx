@@ -86,7 +86,7 @@ export const LatestVideosSection: React.FC<LatestVideosSectionProps> = ({
             href={`${siteConfig.brand.youtubeUrl}/streams`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 self-start rounded-lg border border-white/12 bg-white/[0.03] px-4 py-2 text-xs font-semibold text-zinc-200 transition-colors hover:border-[#D4AF37]/50 hover:text-[#F7E29C] lg:self-auto"
+            className="inline-flex items-center gap-1.5 self-start rounded-lg border border-white/12 bg-white/[0.03] px-4 py-2 text-sm font-semibold text-zinc-200 transition-colors hover:border-[#D4AF37]/50 hover:text-[#F7E29C] lg:self-auto"
           >
             <span>All channel streams</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -114,7 +114,7 @@ export const LatestVideosSection: React.FC<LatestVideosSectionProps> = ({
                 tabIndex={active ? 0 : -1}
                 onClick={() => selectCategory(cat)}
                 onKeyDown={(e) => handleTabKeyDown(e, index)}
-                className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F7E29C] cursor-pointer ${
+                className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F7E29C] cursor-pointer ${
                   active
                     ? 'bg-[#F7E29C] text-[#070708]'
                     : 'border border-white/10 bg-white/[0.03] text-zinc-300 hover:border-[#D4AF37]/45 hover:text-white'
@@ -122,7 +122,7 @@ export const LatestVideosSection: React.FC<LatestVideosSectionProps> = ({
               >
                 <span>{cat}</span>
                 <span
-                  className={`tabular-nums rounded px-1.5 py-0.5 text-[11px] font-medium ${
+                  className={`tabular-nums rounded px-1.5 py-0.5 text-xs font-medium ${
                     active
                       ? 'bg-[#070708]/12 text-[#070708]'
                       : 'bg-white/[0.06] text-zinc-400'
@@ -162,7 +162,7 @@ export const LatestVideosSection: React.FC<LatestVideosSectionProps> = ({
             <button
               type="button"
               onClick={() => setShowAll((prev) => !prev)}
-              className="rounded-lg border border-white/15 bg-white/[0.04] px-5 py-2.5 text-xs font-semibold text-zinc-200 transition-colors hover:border-[#D4AF37]/55 hover:text-[#F7E29C] cursor-pointer"
+              className="rounded-lg border border-white/15 bg-white/[0.04] px-5 py-2.5 text-sm font-semibold text-zinc-200 transition-colors hover:border-[#D4AF37]/55 hover:text-[#F7E29C] cursor-pointer"
             >
               {showAll
                 ? 'Show fewer videos'

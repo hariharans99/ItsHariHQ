@@ -33,7 +33,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ stats }) => {
               href={siteConfig.brand.youtubeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#F7E29C] transition-colors hover:text-white"
+              className="mt-5 inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#F7E29C] transition-colors hover:text-white"
             >
               <span>Visit {siteConfig.brand.handle}</span>
               <ArrowUpRight className="h-4 w-4" />
@@ -51,13 +51,13 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ stats }) => {
                   <p className="font-display tabular-nums text-2xl font-semibold text-white sm:text-3xl">
                     {item.value.toLocaleString('en-US')}
                   </p>
-                  <p className="mt-1 text-xs font-medium text-zinc-400">
+                  <p className="mt-1 text-sm font-medium text-zinc-400">
                     {item.label}
                   </p>
                 </div>
               ))}
             </div>
-            <p className="mt-3 text-xs text-zinc-400">
+            <p className="mt-3 text-sm text-zinc-400">
               {stats.source === 'youtube-api'
                 ? `Live channel totals · ${stats.lastUpdated}`
                 : `Verified channel totals · ${stats.lastUpdated}`}
@@ -72,13 +72,13 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ stats }) => {
               key={pillar.code}
               className="border-t border-[#D4AF37]/30 pt-5"
             >
-              <span className="tabular-nums text-xs font-semibold text-[#D4AF37]">
+              <span className="tabular-nums text-sm font-semibold text-[#D4AF37]">
                 {pillar.code}
               </span>
-              <h3 className="font-display mt-2.5 text-lg font-semibold text-white">
+              <h3 className="font-display mt-2.5 text-xl font-semibold text-white">
                 {pillar.title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-300">
+              <p className="mt-2 text-[15px] leading-relaxed text-zinc-300">
                 {pillar.detail}
               </p>
             </div>

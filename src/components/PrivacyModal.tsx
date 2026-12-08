@@ -51,7 +51,7 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ open, onClose }) => 
               >
                 Privacy Policy
               </h3>
-              <p className="text-xs text-zinc-400">
+              <p className="text-sm text-zinc-400">
                 {siteConfig.brand.name} ({siteConfig.brand.handle}) · Updated Dec 2026
               </p>
             </div>
@@ -67,7 +67,7 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ open, onClose }) => 
           </button>
         </div>
 
-        <div className="space-y-4 text-sm leading-relaxed text-zinc-300">
+        <div className="space-y-4 text-[15px] leading-relaxed text-zinc-300">
           <p>
             This official {siteConfig.brand.name} ({siteConfig.brand.handle}) website does not run third-party advertising trackers, analytics cookies, or sell visitor data.
           </p>

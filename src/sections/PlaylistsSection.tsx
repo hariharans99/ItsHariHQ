@@ -30,7 +30,7 @@ export const PlaylistsSection: React.FC<PlaylistsSectionProps> = ({
             href={`${siteConfig.brand.youtubeUrl}/playlists`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 self-start rounded-lg border border-white/12 bg-white/[0.03] px-4 py-2 text-xs font-semibold text-zinc-200 transition-colors hover:border-[#D4AF37]/50 hover:text-[#F7E29C] lg:self-auto"
+            className="inline-flex items-center gap-1.5 self-start rounded-lg border border-white/12 bg-white/[0.03] px-4 py-2 text-sm font-semibold text-zinc-200 transition-colors hover:border-[#D4AF37]/50 hover:text-[#F7E29C] lg:self-auto"
           >
             <span>All playlists on YouTube</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -77,11 +77,11 @@ export const PlaylistsSection: React.FC<PlaylistsSectionProps> = ({
               <div className="flex flex-col justify-between gap-5 p-6 sm:p-7 lg:col-span-7">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-medium text-[#D4AF37]">
+                    <span className="text-sm font-medium text-[#D4AF37]">
                       {playlist.subtitle}
                     </span>
-                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-400">
-                      <ListVideo className="h-3.5 w-3.5 text-[#D4AF37]" />
+                    <span className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-400">
+                      <ListVideo className="h-4 w-4 text-[#D4AF37]" />
                       <span>{playlist.episodeCountLabel}</span>
                     </span>
                   </div>
@@ -90,7 +90,7 @@ export const PlaylistsSection: React.FC<PlaylistsSectionProps> = ({
                     {playlist.title}
                   </h3>
 
-                  <p className="mt-2 text-sm leading-relaxed text-zinc-300">
+                  <p className="mt-2 text-[15px] leading-relaxed text-zinc-300">
                     {playlist.description}
                   </p>
 
@@ -109,14 +109,14 @@ export const PlaylistsSection: React.FC<PlaylistsSectionProps> = ({
                           className="flex w-full items-center justify-between gap-4 py-2.5 text-left transition-colors hover:bg-white/[0.03] px-2 -mx-2 rounded-lg cursor-pointer"
                         >
                           <div className="flex min-w-0 items-center gap-3">
-                            <span className="tabular-nums text-xs font-semibold text-[#D4AF37]">
+                            <span className="tabular-nums text-sm font-semibold text-[#D4AF37]">
                               {String(index + 1).padStart(2, '0')}
                             </span>
-                            <span className="truncate text-xs font-medium text-zinc-100">
+                            <span className="truncate text-sm font-medium text-zinc-100">
                               {ep.title}
                             </span>
                           </div>
-                          <span className="tabular-nums shrink-0 text-xs text-zinc-400">
+                          <span className="tabular-nums shrink-0 text-sm text-zinc-400">
                             {ep.duration}
                           </span>
                         </button>
@@ -125,7 +125,7 @@ export const PlaylistsSection: React.FC<PlaylistsSectionProps> = ({
                   )}
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
                   <button
                     type="button"
                     onClick={() =>

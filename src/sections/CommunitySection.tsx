@@ -57,20 +57,20 @@ export const CommunitySection: React.FC = () => {
                     <ArrowUpRight className="h-4 w-4 text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#F7E29C]" />
                   </div>
 
-                  <h3 className="font-display mt-5 text-lg font-semibold text-white transition-colors group-hover:text-[#F7E29C]">
+                  <h3 className="font-display mt-5 text-xl font-semibold text-white transition-colors group-hover:text-[#F7E29C]">
                     {social.label}
                   </h3>
-                  <p className="mt-0.5 text-xs font-medium text-[#D4AF37]">
+                  <p className="mt-0.5 text-sm font-medium text-[#D4AF37]">
                     {social.handle}
                   </p>
-                  <p className="mt-3 text-sm leading-relaxed text-zinc-300">
+                  <p className="mt-3 text-[15px] leading-relaxed text-zinc-300">
                     {social.description}
                   </p>
                 </div>
 
-                <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#F7E29C] transition-colors group-hover:text-white">
+                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#F7E29C] transition-colors group-hover:text-white">
                   <span>{social.cta}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
+                  <ArrowUpRight className="h-4 w-4" />
                 </span>
               </a>
             );

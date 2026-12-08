@@ -21,7 +21,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ liveStatus }) => {
             <div className="mb-6 flex flex-wrap items-center gap-3">
               <a
                 href="#live"
-                className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
                   liveStatus.isLive
                     ? 'border-red-500/55 bg-red-500/12 text-red-200 hover:bg-red-500/20'
                     : 'border-[#D4AF37]/30 bg-[#D4AF37]/8 text-[#F7E29C] hover:border-[#F7E29C]/60'
@@ -44,12 +44,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ liveStatus }) => {
                 </span>
               </a>
 
-              <span className="text-xs font-medium text-zinc-400">
+              <span className="text-sm font-medium text-zinc-400">
                 {siteConfig.brand.handle} · {siteConfig.brand.location}
               </span>
             </div>
 
-            <h1 className="font-display text-5xl font-bold tracking-[-0.03em] text-white sm:text-6xl lg:text-7xl">
+            <h1 className="font-display text-[2.625rem] leading-[1.06] font-bold tracking-[-0.03em] text-white sm:text-5xl lg:text-6xl">
               {siteConfig.brand.name}
             </h1>
 
@@ -66,7 +66,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ liveStatus }) => {
                 href={siteConfig.brand.subscribeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-gold-foil inline-flex items-center gap-2.5 rounded-xl px-6 py-3.5 text-sm font-semibold"
+                className="btn-gold-foil inline-flex items-center gap-2.5 rounded-xl px-6 py-3.5 text-[15px] font-semibold"
               >
                 <YouTubeIcon className="h-4 w-4" />
                 <span>Subscribe on YouTube</span>
@@ -74,7 +74,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ liveStatus }) => {
 
               <a
                 href="#videos"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.03] px-6 py-3.5 text-sm font-semibold text-zinc-100 transition-colors hover:border-[#D4AF37]/50 hover:text-[#F7E29C]"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.03] px-6 py-3.5 text-[15px] font-semibold text-zinc-100 transition-colors hover:border-[#D4AF37]/50 hover:text-[#F7E29C]"
               >
                 <Play className="h-4 w-4 text-[#D4AF37]" />
                 <span>Watch latest drops</span>
@@ -103,12 +103,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ liveStatus }) => {
                 />
               </div>
 
-              <div className="flex items-end justify-between gap-4 border-t border-white/[0.07] bg-[#0a0a0c] px-5 py-4">
-                <div>
-                  <p className="font-display text-lg font-semibold text-white">
+              <div className="flex items-end justify-between gap-3 border-t border-white/[0.07] bg-[#0a0a0c] px-5 py-4">
+                <div className="min-w-0">
+                  <p className="font-display text-xl font-semibold text-white">
                     Hari
                   </p>
-                  <p className="mt-0.5 text-xs text-zinc-400">
+                  <p className="mt-0.5 text-xs text-zinc-400 sm:text-sm lg:text-xs xl:text-[13px]">
                     {siteConfig.brand.languages.join(' & ')} · Since {siteConfig.brand.joinedDate}
                   </p>
                 </div>
@@ -116,7 +116,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ liveStatus }) => {
                   href={siteConfig.brand.youtubeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/12 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-[#F7E29C] transition-colors hover:border-[#F7E29C]/55"
+                  className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-white/12 bg-white/[0.03] px-3 py-1.5 text-[13px] font-medium text-[#F7E29C] transition-colors hover:border-[#F7E29C]/55"
                 >
                   <span>{siteConfig.brand.handle}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />

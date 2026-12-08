@@ -73,7 +73,7 @@ export const FeaturedGamesSection: React.FC<FeaturedGamesSectionProps> = ({
             description="Competitive shooters, co-op story campaigns, survival horror runs, and endurance streams on HARI HQ."
           />
 
-          <p className="tabular-nums text-xs font-medium text-zinc-400">
+          <p className="tabular-nums text-sm font-medium text-zinc-400">
             Showing {filteredGames.length} of {siteConfig.featuredGames.length} titles
           </p>
         </div>
@@ -99,7 +99,7 @@ export const FeaturedGamesSection: React.FC<FeaturedGamesSectionProps> = ({
                 tabIndex={active ? 0 : -1}
                 onClick={() => setSelectedCategory(category)}
                 onKeyDown={(e) => handleTabKeyDown(e, index)}
-                className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F7E29C] cursor-pointer ${
+                className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F7E29C] cursor-pointer ${
                   active
                     ? 'bg-[#F7E29C] text-[#070708]'
                     : 'border border-white/10 bg-white/[0.03] text-zinc-300 hover:border-[#D4AF37]/45 hover:text-white'
@@ -107,7 +107,7 @@ export const FeaturedGamesSection: React.FC<FeaturedGamesSectionProps> = ({
               >
                 <span>{category}</span>
                 <span
-                  className={`tabular-nums rounded px-1.5 py-0.5 text-[11px] font-medium ${
+                  className={`tabular-nums rounded px-1.5 py-0.5 text-xs font-medium ${
                     active
                       ? 'bg-[#070708]/12 text-[#070708]'
                       : 'bg-white/[0.06] text-zinc-400'

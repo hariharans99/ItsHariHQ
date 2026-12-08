@@ -207,7 +207,7 @@ export const Navbar: React.FC<NavbarProps> = ({ liveStatus }) => {
         </a>
 
         {/* Desktop Nav */}
-        <ul className="hidden items-center gap-7 lg:flex">
+        <ul className="hidden items-center gap-5 lg:flex xl:gap-7">
           {siteConfig.navigation.map((item) => {
             const isActive = activeSection === item.href;
             return (
@@ -216,7 +216,7 @@ export const Navbar: React.FC<NavbarProps> = ({ liveStatus }) => {
                   href={item.href}
                   onClick={() => handleNavClick(item.href)}
                   aria-current={isActive ? 'location' : undefined}
-                  className={`relative py-1.5 text-sm font-medium transition-colors after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:bg-[#F7E29C] after:transition-all after:duration-200 ${
+                  className={`relative py-1.5 text-[15px] font-medium whitespace-nowrap transition-colors after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:bg-[#F7E29C] after:transition-all after:duration-200 ${
                     isActive
                       ? 'text-[#F7E29C] after:w-full'
                       : 'text-zinc-300 hover:text-white after:w-0 hover:after:w-full'
@@ -235,7 +235,7 @@ export const Navbar: React.FC<NavbarProps> = ({ liveStatus }) => {
             href="#live"
             onClick={() => handleNavClick('#live')}
             aria-current={isLiveActive ? 'location' : undefined}
-            className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-medium transition-colors ${
+            className={`inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium whitespace-nowrap transition-colors ${
               liveStatus.isLive
                 ? isLiveActive
                   ? 'border-red-400 bg-red-500/20 text-white'
@@ -259,7 +259,7 @@ export const Navbar: React.FC<NavbarProps> = ({ liveStatus }) => {
             href={siteConfig.brand.subscribeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-gold-foil inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold"
+            className="btn-gold-foil inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold whitespace-nowrap"
           >
             <YouTubeIcon className="h-4 w-4" />
             <span>Subscribe</span>
@@ -317,7 +317,7 @@ export const Navbar: React.FC<NavbarProps> = ({ liveStatus }) => {
                 href="#live"
                 onClick={() => handleNavClick('#live')}
                 aria-current={isLiveActive ? 'location' : undefined}
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/12 bg-white/[0.03] px-4 py-2.5 text-sm font-medium text-zinc-200 hover:border-[#D4AF37]/50 hover:text-[#F7E29C]"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/12 bg-white/[0.03] px-4 py-2.5 text-[15px] font-medium text-zinc-200 hover:border-[#D4AF37]/50 hover:text-[#F7E29C]"
               >
                 <Radio
                   className={`h-4 w-4 ${
@@ -331,7 +331,7 @@ export const Navbar: React.FC<NavbarProps> = ({ liveStatus }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileOpen(false)}
-                className="btn-gold-foil inline-flex items-center justify-center gap-2 rounded-lg px-4 py-3 text-sm font-semibold"
+                className="btn-gold-foil inline-flex items-center justify-center gap-2 rounded-lg px-4 py-3 text-[15px] font-semibold"
               >
                 <YouTubeIcon className="h-4 w-4" />
                 Subscribe on YouTube

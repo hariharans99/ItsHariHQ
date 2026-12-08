@@ -80,12 +80,12 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
 
         <div className="flex items-center justify-between gap-4 border-b border-white/[0.08] px-5 py-4">
           <div className="min-w-0">
-            <span className="text-xs font-medium text-[#D4AF37]">
+            <span className="text-sm font-medium text-[#D4AF37]">
               HARI HQ · {media.playlistId ? 'Series Playlist' : 'Video Player'}
             </span>
             <h3
               id="video-modal-title"
-              className="font-display truncate text-base font-semibold text-white sm:text-lg"
+              className="font-display truncate text-lg font-semibold text-white sm:text-xl"
             >
               {media.title}
             </h3>
@@ -114,7 +114,7 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] px-5 py-3">
-          <span className="text-xs text-zinc-400">
+          <span className="text-sm text-zinc-400">
             Press Esc or click outside to close
           </span>
           <div className="flex items-center gap-3">
@@ -123,7 +123,7 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
                 href={externalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/12 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-zinc-200 transition-colors hover:border-[#D4AF37]/50 hover:text-[#F7E29C] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F7E29C]"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/12 bg-white/[0.04] px-3.5 py-2 text-sm font-medium text-zinc-200 transition-colors hover:border-[#D4AF37]/50 hover:text-[#F7E29C] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F7E29C]"
               >
                 <span>Open on YouTube</span>
                 <ExternalLink className="h-3.5 w-3.5" />
@@ -132,7 +132,7 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-white/12 px-3 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:border-white/30 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F7E29C] cursor-pointer"
+              className="rounded-lg border border-white/12 px-3.5 py-2 text-sm font-medium text-zinc-300 transition-colors hover:border-white/30 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F7E29C] cursor-pointer"
             >
               Close
             </button>

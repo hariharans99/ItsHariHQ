@@ -40,11 +40,11 @@ export const GameCard: React.FC<GameCardProps> = ({ game, onPlayVideo }) => {
       {/* Details */}
       <div className="flex flex-1 flex-col justify-between gap-4 p-5">
         <div>
-          <p className="text-xs font-medium text-zinc-400">
+          <p className="text-[13px] font-medium text-zinc-400">
             {game.platform} · {game.categories[0]}
           </p>
 
-          <h3 className="font-display mt-1.5 text-lg font-semibold tracking-tight text-white transition-colors group-hover:text-[#F7E29C]">
+          <h3 className="font-display mt-1.5 text-[19px] font-semibold leading-snug tracking-tight text-white transition-colors group-hover:text-[#F7E29C]">
             <button
               type="button"
               onClick={() => onPlayVideo(game.youtubeVideoId, modalTitle)}
@@ -54,7 +54,7 @@ export const GameCard: React.FC<GameCardProps> = ({ game, onPlayVideo }) => {
             </button>
           </h3>
 
-          <p className="mt-0.5 text-xs font-medium text-[#D4AF37]">
+          <p className="mt-0.5 text-sm font-medium text-[#D4AF37]">
             {game.subtitle}
           </p>
 
@@ -63,7 +63,7 @@ export const GameCard: React.FC<GameCardProps> = ({ game, onPlayVideo }) => {
           </p>
         </div>
 
-        <div className="flex items-center justify-between gap-3 border-t border-white/[0.07] pt-3.5 text-xs">
+        <div className="flex items-center justify-between gap-3 border-t border-white/[0.07] pt-3.5 text-sm">
           <button
             type="button"
             onClick={() => onPlayVideo(game.youtubeVideoId, modalTitle)}
