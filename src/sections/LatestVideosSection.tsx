@@ -88,10 +88,10 @@ export const LatestVideosSection: React.FC<LatestVideosSectionProps> = ({
                   <motion.span
                     layoutId="activeVideoFilter"
                     transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                    className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#F7E29C] via-[#D4AF37] to-[#A67C1E] shadow-[0_0_22px_rgba(212,175,55,0.4)]"
+                    className="pointer-events-none absolute inset-0 rounded-xl bg-gradient-to-r from-[#F7E29C] via-[#D4AF37] to-[#A67C1E] shadow-[0_0_22px_rgba(212,175,55,0.4)]"
                   />
                 )}
-                <span className="relative z-10">{cat}</span>
+                <span className="pointer-events-none relative z-10">{cat}</span>
               </button>
             );
           })}

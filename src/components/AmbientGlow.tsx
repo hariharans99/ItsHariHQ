@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
 export const AmbientGlow: React.FC = () => {
   const reducedMotion = useReducedMotion();
-  const [pos, setPos] = useState({ x: 50, y: 30 });
+  const spotlightRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (reducedMotion) return;
@@ -13,16 +13,29 @@ export const AmbientGlow: React.FC = () => {
     let targetY = 30;
     let currentX = 50;
     let currentY = 30;
+    let dirty = true;
 
     const onMove = (e: PointerEvent) => {
       targetX = (e.clientX / window.innerWidth) * 100;
       targetY = (e.clientY / window.innerHeight) * 100;
+      dirty = true;
     };
 
     const tick = () => {
-      currentX += (targetX - currentX) * 0.08;
-      currentY += (targetY - currentY) * 0.08;
-      setPos({ x: currentX, y: currentY });
+      if (dirty && spotlightRef.current) {
+        const dx = targetX - currentX;
+        const dy = targetY - currentY;
+        currentX += dx * 0.08;
+        currentY += dy * 0.08;
+
+        spotlightRef.current.style.background = `radial-gradient(640px circle at ${currentX.toFixed(2)}% ${currentY.toFixed(2)}%, rgba(212, 175, 55, 0.1), rgba(247, 226, 156, 0.04) 36%, transparent 72%)`;
+
+        if (Math.abs(dx) < 0.02 && Math.abs(dy) < 0.02) {
+          currentX = targetX;
+          currentY = targetY;
+          dirty = false;
+        }
+      }
       rafId = window.requestAnimationFrame(tick);
     };
 
@@ -42,9 +55,11 @@ export const AmbientGlow: React.FC = () => {
     >
       {/* Interactive champagne-gold radial cursor spotlight */}
       <div
+        ref={spotlightRef}
         className="absolute inset-0 transition-opacity duration-500"
         style={{
-          background: `radial-gradient(640px circle at ${pos.x}% ${pos.y}%, rgba(212, 175, 55, 0.1), rgba(247, 226, 156, 0.04) 36%, transparent 72%)`,
+          background:
+            'radial-gradient(640px circle at 50% 30%, rgba(212, 175, 55, 0.1), rgba(247, 226, 156, 0.04) 36%, transparent 72%)',
         }}
       />
       {/* Static atmospheric warm gold flanks */}
