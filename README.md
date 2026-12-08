@@ -1,32 +1,28 @@
 # HARI HQ (@ItsHariHQ) — Official Gaming & Streaming Hub
 
-> **CREATE. PLAY. EXPLORE.**  
-> Official website for **HARI HQ** (`@ItsHariHQ`, Channel ID `UCeepKuvzaMMNQkAJratiIvA`), built with React, Vite, TypeScript, Tailwind CSS, GSAP + ScrollTrigger, Framer Motion, Lenis, and Three.js.
+> **Create. Play. Explore.**  
+> Official website for **HARI HQ** (`@ItsHariHQ`), built with React 19, TypeScript, Vite, and Tailwind CSS v4.
 
-## Features
+## Architecture
 
-- **3D Interactive Hero**: Three.js terrain wireframe, crystalline orbital core, particle nebula, and fluid-obsidian parallax banner backdrop.
-- **Live Stream Tab (`#live`)**: Embeds the channel's current live broadcast directly via `https://www.youtube.com/embed/live_stream?channel=UCeepKuvzaMMNQkAJratiIvA`, with a quick toggle to replay VODs.
-- **Curated Playlists (`#playlists`)**: Full series playback (`IT TAKES TWO`, `A WAY OUT`) with episode drawers and YouTube playlist modal embeds (`videoseries?list=...`).
-- **Featured Games & Video Archive**: 3D tilt cards filtered across 6 game genres and filterable YouTube uploads with theater modal playback.
-- **Community Links**: Verified connections for YouTube (`@ItsHariHQ`), Discord (`discord.gg/TafYG9EnCR`), X (`@itsHariHQ`), and Kick (`kick.com/HariHQ`).
-- **Central Configuration**: Edit channel metadata, playlists, video IDs, featured games, schedule slots, and social links in [`src/config/siteConfig.ts`](src/config/siteConfig.ts).
+- **Editorial Black & 24K Gold Design System**: Tokenized obsidian surfaces, hairline gold borders, `Bricolage Grotesque` + `DM Sans` typography (`tabular-nums` on channel metrics), and WCAG AA contrast compliance.
+- **Live Broadcast Standby & YouTube Feed Sync (`/api/youtube`)**: Server-side Vercel function combining YouTube's Atom RSS feed and channel `/live` verification (plus optional `YOUTUBE_API_KEY` enrichment without exposing credentials to browsers). Avoids eager offline embeds and mounts YouTube players only on explicit user click.
+- **Curated Game Roster, Video Archive & Co-op Playlists**: Keyboard-accessible filter tabs (`All Games` + 3 categories, `All Videos` + 3 categories), full episode series cards (`It Takes Two`, `A Way Out`), and focus-trapped theater/privacy modals.
+- **Security & SEO**: Configured with strict `vercel.json` headers, canonical `https://itsharihq.vercel.app/` Open Graph & Twitter preview metadata, and verified community links for YouTube, Discord, X, and Kick.
 
-## Installation & Development
+## Local Development
 
 1. Install dependencies:
    ```bash
    npm install
    ```
-2. (Optional) Add a YouTube Data API v3 key in `.env` from `.env.example`:
-   ```bash
-   cp .env.example .env
-   ```
-3. Start the dev server:
+2. Start the local dev server:
    ```bash
    npm run dev
    ```
-4. Build for production:
+3. Run typecheck and production build:
    ```bash
+   npm run typecheck
    npm run build
    ```
+4. *(Optional on Vercel)* Add `YOUTUBE_API_KEY` in Vercel Project Settings → Environment Variables for live channel subscriber and view counts via `/api/youtube`.

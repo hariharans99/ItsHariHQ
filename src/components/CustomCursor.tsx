@@ -5,7 +5,7 @@ const LERP_FACTOR = 0.22;
 const CONVERGE_EPSILON = 0.05;
 
 function formatGlowBackground(x: number, y: number): string {
-  return `radial-gradient(520px circle at ${x.toFixed(1)}px ${y.toFixed(1)}px, rgba(247, 226, 156, 0.11), rgba(212, 175, 55, 0.055) 38%, transparent 72%)`;
+  return `radial-gradient(500px circle at ${x.toFixed(1)}px ${y.toFixed(1)}px, rgba(247, 226, 156, 0.095), rgba(212, 175, 55, 0.045) 38%, transparent 72%)`;
 }
 
 export const CustomCursor: React.FC = () => {
@@ -125,7 +125,6 @@ export const CustomCursor: React.FC = () => {
     };
 
     const handlePointerOut = (e: PointerEvent) => {
-      // relatedTarget is null when leaving viewport or entering a cross-origin iframe
       if (!e.relatedTarget) {
         applyVisibility(false);
       }

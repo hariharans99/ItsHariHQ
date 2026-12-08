@@ -1,19 +1,17 @@
-import creatorAvatar from '../assets/brand/creator-avatar.jpg';
-import channelBanner from '../assets/brand/channel-banner.jpg';
-import bgmiArt from '../assets/games/bgmi.jpg';
-import gtavArt from '../assets/games/gtav.jpg';
-import pubgPcArt from '../assets/games/pubg-pc.jpg';
-import itTakesTwoArt from '../assets/games/it-takes-two.jpg';
-import aWayOutArt from '../assets/games/a-way-out.jpg';
-import anomalyCompanyArt from '../assets/games/anomaly-company.jpg';
-import greenHellArt from '../assets/games/green-hell.jpg';
-import subwaySurfersArt from '../assets/games/subway-surfers.jpg';
+import creatorAvatar from '../assets/brand/creator-avatar.webp';
+import bgmiArt from '../assets/games/bgmi.webp';
+import gtavArt from '../assets/games/gtav.webp';
+import pubgPcArt from '../assets/games/pubg-pc.webp';
+import itTakesTwoArt from '../assets/games/it-takes-two.webp';
+import aWayOutArt from '../assets/games/a-way-out.webp';
+import anomalyCompanyArt from '../assets/games/anomaly-company.webp';
+import greenHellArt from '../assets/games/green-hell.webp';
+import subwaySurfersArt from '../assets/games/subway-surfers.webp';
 import type {
   FeaturedGame,
   GameCategory,
   PlaylistItem,
   SocialLinkItem,
-  StreamScheduleSlot,
   VideoCategory,
   VideoItem,
 } from '../types/content';
@@ -31,14 +29,6 @@ export const getYoutubeEmbedUrl = (videoId: string, autoplay = true): string =>
     autoplay ? '&autoplay=1' : ''
   }`;
 
-export const getYoutubeChannelLiveEmbedUrl = (
-  channelId: string,
-  autoplay = false,
-): string =>
-  `https://www.youtube.com/embed/live_stream?channel=${channelId}&rel=0&modestbranding=1${
-    autoplay ? '&autoplay=1' : ''
-  }`;
-
 export const getYoutubePlaylistEmbedUrl = (
   playlistId: string,
   autoplay = true,
@@ -47,70 +37,52 @@ export const getYoutubePlaylistEmbedUrl = (
     autoplay ? '&autoplay=1' : ''
   }`;
 
-/**
- * Central configuration for the HARI HQ (@ItsHariHQ) website.
- * Channel ID: UCeepKuvzaMMNQkAJratiIvA
- */
+const CHANNEL_ID = 'UCeepKuvzaMMNQkAJratiIvA';
+
 export const siteConfig = {
   brand: {
     name: 'HARI HQ',
-    displayName: 'H A R I  H Q',
     handle: '@ItsHariHQ',
-    channelId: 'UCeepKuvzaMMNQkAJratiIvA',
-    tagline: 'CREATE. PLAY. EXPLORE.',
+    channelId: CHANNEL_ID,
+    tagline: 'Create. Play. Explore.',
     heroSupport:
-      'Welcome to my world of gaming, entertainment and creativity!',
+      'Tamil and English gaming from India — competitive BGMI and PUBG PC squads, complete co-op story campaigns, survival horror, and live streams built with local AI tools.',
     youtubeUrl: 'https://www.youtube.com/@ItsHariHQ',
     subscribeUrl: 'https://www.youtube.com/@ItsHariHQ?sub_confirmation=1',
-    livePageUrl: 'https://www.youtube.com/channel/UCeepKuvzaMMNQkAJratiIvA/live',
+    livePageUrl: 'https://www.youtube.com/@ItsHariHQ/live',
     avatarImage: creatorAvatar,
-    bannerImage: channelBanner,
     joinedDate: 'Jan 10, 2025',
     location: 'India',
     languages: ['Tamil', 'English'],
-    keywords: [
-      'BGMI',
-      'GTA V',
-      'PUBG PC',
-      'Co-op Games',
-      'Horror Streams',
-      'AI Stream Tech',
-    ],
   },
 
   about: {
-    eyebrow: '01 // WELCOME TO HARI HQ',
-    heading: 'MORE THAN JUST GAMING.',
+    eyebrow: 'Channel overview',
+    heading: 'Squad play, full story runs, and live broadcast craft',
     description:
-      'Explore exciting gameplay, epic moments, BGMI, GTA V, co-op games and much more — crafted to entertain, challenge, and connect the gaming community.',
-    creatorIntroduction:
-      'Broadcasting from India in Tamil and English on @ItsHariHQ, HARI HQ combines competitive squad gameplay, full co-op story campaigns, survival horror challenges, and local AI broadcast engineering with Ollama & Gemma 12B.',
+      'Started in January 2025, HARI HQ pairs tactical battlegrounds and multi-part co-op playthroughs with hands-on stream engineering around Streamer.bot and local Ollama AI.',
     pillars: [
       {
         code: '01',
-        title: 'Gaming Videos & Live',
+        title: 'Battlegrounds & Sandbox',
         detail:
-          'High-energy BGMI drops, PUBG PC tactical comebacks, and wild GTA V Los Santos sessions.',
+          'Ranked BGMI drops, PUBG PC tactical rotations, and spontaneous Los Santos sessions in GTA V.',
       },
       {
         code: '02',
-        title: 'Co-op & Story Adventures',
+        title: 'Co-op Story Campaigns',
         detail:
-          'Full multi-part campaign runs across It Takes Two, A Way Out, and Green Hell survival.',
+          'Unabridged multi-episode playthroughs across It Takes Two, A Way Out, and cooperative survival horror.',
       },
       {
         code: '03',
-        title: 'Fun & Stream Tech',
+        title: 'Live Stream Engineering',
         detail:
-          'Interactive community challenges powered by Streamer.bot and local Gemma/Ollama AI assistants.',
+          'Custom interactive broadcast tools powered by Streamer.bot and local Gemma 12B / Ollama voice and chat workflows.',
       },
     ],
   },
 
-  /**
-   * Verified channel baseline from @ItsHariHQ (Dec 8, 2026).
-   * Automatically replaced with live numbers when VITE_YOUTUBE_API_KEY is configured.
-   */
   statsBaseline: {
     subscribers: 573,
     totalViews: 43580,
@@ -120,52 +92,17 @@ export const siteConfig = {
   },
 
   liveStream: {
-    eyebrow: '05 // LIVE BROADCAST ARENA',
-    heading: 'THE GAME IS ON.',
-    defaultIsLive: false,
-    featuredVodId: '7pOPahirf08',
-    featuredVodTitle: 'BGMI Live — Squad Tactical Drop & Ranked Push',
-    upcomingStream: {
-      title: 'Next Live Session: Squad Drop & Co-op Series',
-      game: 'BGMI / It Takes Two / GTA V',
-      timingNote: 'Live announcements drop first on Discord & YouTube Notifications',
+    eyebrow: 'Live broadcast',
+    heading: 'Stream arena & latest replay',
+    featuredVodId: 'bwdkop3ZbHA',
+    featuredVodTitle: 'Subway Surfers 7-Hour Endurance Run',
+    cadence: {
+      headline: 'Live drops announced first on Discord and YouTube',
+      summary:
+        'Streams go live in the evenings and late nights IST based on squad readiness and ongoing co-op chapters.',
+      rotation: ['BGMI', 'GTA V', 'PUBG PC', 'It Takes Two', 'Horror Co-op'],
+      note: 'While the channel is offline, load the most recent stream replay directly in the theater or enable alerts below.',
     },
-    schedule: [
-      {
-        id: 'slot-mon',
-        day: 'MON / WED',
-        time: '8:30 PM IST',
-        title: 'Tactical Battlegrounds',
-        game: 'BGMI & PUBG PC',
-        mode: 'Ranked Squads & Custom Challenges',
-      },
-      {
-        id: 'slot-fri',
-        day: 'FRIDAY',
-        time: '9:00 PM IST',
-        title: 'Co-op Story Mode Night',
-        game: 'It Takes Two / A Way Out',
-        mode: 'Full Episode Live Playthroughs',
-      },
-      {
-        id: 'slot-sat',
-        day: 'SATURDAY',
-        time: '8:00 PM IST',
-        title: 'Horror & Chaos Gauntlet',
-        game: 'Anomaly Company / GTA V',
-        mode: 'Multiplayer Horror & Viewer Missions',
-      },
-      {
-        id: 'slot-sun',
-        day: 'SUNDAY',
-        time: '7:30 PM IST',
-        title: 'Community Arena & Tech Lab',
-        game: 'Green Hell / Arcade / AI Stream',
-        mode: 'Survival Runs & Interactive AI Chat',
-      },
-    ] as StreamScheduleSlot[],
-    scheduleDisclaimer:
-      'Channel live player streams directly from channel ID UCeepKuvzaMMNQkAJratiIvA whenever @ItsHariHQ goes live.',
   },
 
   gameCategories: [
@@ -179,99 +116,99 @@ export const siteConfig = {
     {
       id: 'bgmi',
       title: 'BGMI',
-      subtitle: 'Battlegrounds Mobile India // 4.7 Arctic Chronicles',
+      subtitle: 'Arctic Chronicles · Squad Ranked',
       description:
-        'High-intensity Tamil squad comms, ranked clutch pushes, Arctic Chronicles winter updates, and M416 Glacier combat showcases.',
+        'Tamil squad callouts, winter update drops, and M416 Glacier clutch sessions.',
       categories: ['Trending', 'Multiplayer & Co-op'],
       artwork: bgmiArt,
       youtubeVideoId: '7pOPahirf08',
-      gameplayLabel: 'Watch BGMI Gameplay',
+      gameplayLabel: 'Watch stream',
       platform: 'Mobile / Emulator',
       featured: true,
     },
     {
       id: 'gta-v',
       title: 'Grand Theft Auto V',
-      subtitle: 'Los Santos Chaos // Before GTA 6',
+      subtitle: 'Los Santos Sandbox',
       description:
-        'Unpredictable police chases, cinematic heist missions, outrageous stunt drives, and pure Los Santos sandbox chaos live with viewers.',
+        'Police pursuits, heist runs, stunt drives, and unscripted open-world chaos.',
       categories: ['Trending', 'Story & Survival'],
       artwork: gtavArt,
       youtubeVideoId: 'MVcurwOUA_I',
-      gameplayLabel: 'Watch GTA V Chaos',
+      gameplayLabel: 'Watch stream',
       platform: 'PC',
       featured: true,
     },
     {
       id: 'pubg-pc',
       title: 'PUBG: Battlegrounds',
-      subtitle: 'PC Tactical Comeback & Attack on Titan Collab',
+      subtitle: 'PC Tactical Comeback',
       description:
-        'Precision long-range gunplay, intense final-circle rotations, and massive Attack on Titan crossover event drops on PC.',
+        'Long-range gunplay, final-circle rotations, and Attack on Titan crossover drops.',
       categories: ['Trending', 'Multiplayer & Co-op'],
       artwork: pubgPcArt,
       youtubeVideoId: 'dIJGeHM2FHA',
-      gameplayLabel: 'Watch PUBG PC Stream',
+      gameplayLabel: 'Watch stream',
       platform: 'PC',
     },
     {
       id: 'it-takes-two',
       title: 'It Takes Two',
-      subtitle: 'Award-Winning Split-Screen Co-op Adventure',
+      subtitle: 'Split-Screen Co-op Story',
       description:
-        'Pure puzzle-platforming teamwork, inventive boss encounters, and hilarious co-op moments streamed in full Tamil commentary.',
+        'Puzzle-platforming teamwork, boss encounters, and full Tamil co-op commentary.',
       categories: ['Multiplayer & Co-op', 'Story & Survival'],
       artwork: itTakesTwoArt,
       youtubeVideoId: 'XyLieoTdxNE',
-      gameplayLabel: 'Watch Part 1 Live',
+      gameplayLabel: 'Watch Part 1',
       platform: 'PC Co-op',
     },
     {
       id: 'a-way-out',
       title: 'A Way Out',
-      subtitle: 'Co-op Prison Escape Thriller',
+      subtitle: 'Prison Escape Thriller',
       description:
-        'Two inmates, zero margin for error. High-tension stealth escapes, synchronized takedowns, and cinematic duo storytelling.',
+        'Stealth breakouts, synchronized takedowns, and duo decisions from lockup to escape.',
       categories: ['Multiplayer & Co-op', 'Story & Survival'],
       artwork: aWayOutArt,
       youtubeVideoId: '2MXZR4F3nVg',
-      gameplayLabel: 'Watch Prison Escape',
+      gameplayLabel: 'Watch Part 2',
       platform: 'PC Co-op',
     },
     {
       id: 'anomaly-company',
       title: 'Anomaly Company',
-      subtitle: 'Multiplayer Survival Horror',
+      subtitle: 'Co-op Survival Horror',
       description:
-        'Dark corridors, terrifying entities, and chaotic squad panic under pressure in this unforgiving co-op horror experience.',
+        'Unlit corridors, relentless entities, and tense squad comms in hostile sectors.',
       categories: ['Multiplayer & Co-op', 'Story & Survival'],
       artwork: anomalyCompanyArt,
       youtubeVideoId: '6b8jUWPuJSI',
-      gameplayLabel: 'Watch Horror Run',
-      platform: 'PC Horror Co-op',
+      gameplayLabel: 'Watch horror run',
+      platform: 'PC Co-op',
     },
     {
       id: 'green-hell',
       title: 'Green Hell',
-      subtitle: 'Amazonian Survival Expedition',
+      subtitle: 'Amazonian Survival',
       description:
-        'Brutal rainforest survival testing sanity, shelter crafting, predator encounters, and story mystery in the uncharted jungle.',
+        'Rainforest survival from scratch — shelter building, sanity control, and story exploration.',
       categories: ['Story & Survival'],
       artwork: greenHellArt,
       youtubeVideoId: 'WPQKbgE6PS4',
-      gameplayLabel: 'Watch Jungle Survival',
+      gameplayLabel: 'Watch survival',
       platform: 'PC Survival',
     },
     {
       id: 'subway-surfers',
       title: 'Subway Surfers',
-      subtitle: 'High-Score Velocity Challenge',
+      subtitle: '7-Hour Endurance Runs',
       description:
-        'Marathon reflex challenges pushing speed, precision lane swaps, and interactive live-chat high-score runs.',
+        'Marathon reflex challenges pushing new personal records alongside live chat.',
       categories: ['Trending'],
       artwork: subwaySurfersArt,
       youtubeVideoId: 'bwdkop3ZbHA',
-      gameplayLabel: 'Watch High-Score Run',
+      gameplayLabel: 'Watch endurance',
       platform: 'Mobile / Live',
     },
   ] as FeaturedGame[],
@@ -285,26 +222,15 @@ export const siteConfig = {
 
   videos: [
     {
-      id: 'vid-subway-live',
-      videoId: 'cR4D2YhO5TI',
-      title: 'SUBWAY SURFERS LIVE || High Score Challenge | HARI HQ',
-      publishedAt: '2026-12-08',
-      displayDate: 'Dec 8, 2026',
-      duration: 'LIVE / STREAM',
-      category: 'Action & Battlegrounds',
-      viewCount: '216 views',
-      description: 'Interactive high-score challenge stream on @ItsHariHQ.',
-    },
-    {
       id: 'vid-subway',
       videoId: 'bwdkop3ZbHA',
-      title: 'Subway Surfers 7-Hour Endurance Run | HARI HQ',
+      title: 'Subway Surfers 7-Hour Endurance Run',
       publishedAt: '2026-12-08',
       displayDate: 'Dec 8, 2026',
       duration: '7:19:03',
       category: 'Action & Battlegrounds',
       viewCount: '455 views',
-      description: 'High-speed endless runner endurance challenge stream.',
+      description: 'Seven-hour endless runner endurance challenge stream.',
     },
     {
       id: 'vid-bgmi-1',
@@ -320,7 +246,7 @@ export const siteConfig = {
     {
       id: 'vid-itt-1',
       videoId: 'XyLieoTdxNE',
-      title: 'IT TAKES TWO LIVE PART-1 | Tamil Gaming | HARI HQ',
+      title: 'It Takes Two Live Part 1 — Tamil Co-op Gameplay',
       publishedAt: '2026-12-02',
       displayDate: 'Dec 2, 2026',
       duration: '3:24:15',
@@ -331,7 +257,7 @@ export const siteConfig = {
     {
       id: 'vid-awo-2',
       videoId: '2MXZR4F3nVg',
-      title: 'A WAY OUT LIVE Part-2 | Co-op Prison Escape | Tamil Gameplay',
+      title: 'A Way Out Live Part 2 — Co-op Prison Escape',
       publishedAt: '2026-12-01',
       displayDate: 'Dec 1, 2026',
       duration: '3:37:13',
@@ -342,7 +268,7 @@ export const siteConfig = {
     {
       id: 'vid-awo-1',
       videoId: 'CnYECGfKEKg',
-      title: 'A WAY OUT LIVE Part-1 | Prison Escape Begins | Tamil Gameplay',
+      title: 'A Way Out Live Part 1 — Prison Escape Begins',
       publishedAt: '2026-11-30',
       displayDate: 'Nov 30, 2026',
       duration: '2:58:43',
@@ -353,7 +279,7 @@ export const siteConfig = {
     {
       id: 'vid-bgmi-ai',
       videoId: 'qmEzt8ouwAM',
-      title: 'BGMI 4.7 UPDATE + GEMMA 12B AI CHAT ASSISTANT | M416 Glacier Gameplay',
+      title: 'BGMI 4.7 Update + Gemma 12B AI Chat Assistant',
       publishedAt: '2026-11-27',
       displayDate: 'Nov 27, 2026',
       duration: '2:53:24',
@@ -364,7 +290,7 @@ export const siteConfig = {
     {
       id: 'vid-pubg-comeback',
       videoId: 'grJ_iNeY6a8',
-      title: 'THE COMEBACK! PUBG PC LIVE | HARI HQ',
+      title: 'The Comeback — PUBG PC Live Marathon',
       publishedAt: '2026-11-24',
       displayDate: 'Nov 24, 2026',
       duration: '6:34:46',
@@ -375,20 +301,20 @@ export const siteConfig = {
     {
       id: 'vid-gtav-1',
       videoId: 'MVcurwOUA_I',
-      title: 'GTA V BEFORE GTA 6! Los Santos Chaos Begins',
+      title: 'GTA V Before GTA 6 — Los Santos Chaos Begins',
       publishedAt: '2026-11-18',
       displayDate: 'Nov 18, 2026',
       duration: '7:12:52',
       category: 'Action & Battlegrounds',
       viewCount: '287 views',
-      description: 'Epic 7-hour GTA V sandbox stream featuring police chases, missions, and stunts.',
+      description: 'Seven-hour GTA V sandbox stream featuring police chases, missions, and stunts.',
     },
     {
       id: 'vid-pubg-aot',
       videoId: 'dIJGeHM2FHA',
-      title: 'PUBG PC × Attack on Titan COLLAB | New Skins & Titans',
+      title: 'PUBG PC × Attack on Titan Collab Event',
       publishedAt: '2026-10-08',
-      displayDate: 'Oct 2026',
+      displayDate: 'Oct 8, 2026',
       duration: '4:44:25',
       category: 'Action & Battlegrounds',
       viewCount: '157 views',
@@ -397,31 +323,31 @@ export const siteConfig = {
     {
       id: 'vid-anomaly',
       videoId: '6b8jUWPuJSI',
-      title: 'ANOMALY COMPANY IS TERRIFYING | Multiplayer Horror Gameplay',
+      title: 'Anomaly Company — Multiplayer Horror Run',
       publishedAt: '2026-10-05',
-      displayDate: 'Oct 2026',
+      displayDate: 'Oct 5, 2026',
       duration: '3:02:49',
       category: 'Co-op & Horror',
       viewCount: '108 views',
-      description: 'Spine-chilling multiplayer horror co-op inside haunted Anomaly Company sectors.',
+      description: 'Multiplayer horror co-op inside haunted Anomaly Company sectors.',
     },
     {
       id: 'vid-greenhell',
       videoId: 'WPQKbgE6PS4',
-      title: 'GREEN HELL Gameplay Tamil | Jungle Survival Begins!',
+      title: 'Green Hell Gameplay Tamil — Jungle Survival Begins',
       publishedAt: '2026-09-28',
-      displayDate: 'Sep 2026',
+      displayDate: 'Sep 28, 2026',
       duration: '2:07:56',
       category: 'Co-op & Horror',
       viewCount: '164 views',
-      description: 'Surviving the unforgiving Amazon rainforest from scratch in Green Hell.',
+      description: 'Surviving the Amazon rainforest from scratch in Green Hell.',
     },
     {
       id: 'vid-ollama',
       videoId: 'aOZjTtP3Qmo',
-      title: 'LIVE Ollama AI + Streamer.bot | Local AI Stream Setup',
+      title: 'Live Ollama AI + Streamer.bot Local Stream Setup',
       publishedAt: '2026-09-12',
-      displayDate: 'Sep 2026',
+      displayDate: 'Sep 12, 2026',
       duration: '3:01:01',
       category: 'Stream Tech & AI',
       viewCount: '239 views',
@@ -429,25 +355,22 @@ export const siteConfig = {
     },
   ] as VideoItem[],
 
-  /**
-   * Real YouTube playlists from https://www.youtube.com/@ItsHariHQ/playlists
-   */
   playlists: [
     {
       id: 'pl-it-takes-two',
       playlistId: 'PLbxH1Av0Otz0',
-      title: 'IT TAKES TWO',
-      subtitle: 'Co-op Story Campaign Series',
+      title: 'It Takes Two',
+      subtitle: 'Co-op Story Campaign',
       description:
-        'Full Tamil split-screen co-op playthrough of It Takes Two — packed with teamwork puzzles, boss battles, and non-stop laughs.',
+        'Full Tamil split-screen co-op playthrough packed with teamwork puzzles, boss battles, and unscripted moments.',
       artwork: itTakesTwoArt,
-      episodeCountLabel: 'Series • Live Co-op',
+      episodeCountLabel: 'Series · Co-op Live',
       leadVideoId: 'XyLieoTdxNE',
       playlistUrl: 'https://www.youtube.com/watch?v=XyLieoTdxNE&list=PLbxH1Av0Otz0',
       episodes: [
         {
           videoId: 'XyLieoTdxNE',
-          title: 'IT TAKES TWO LIVE PART-1 | Tamil Gaming',
+          title: 'It Takes Two Live Part 1 — Tamil Gaming',
           duration: '3:24:15',
         },
       ],
@@ -455,23 +378,23 @@ export const siteConfig = {
     {
       id: 'pl-a-way-out',
       playlistId: 'PLB3a1QzVGoGQ',
-      title: 'A WAY OUT',
+      title: 'A Way Out',
       subtitle: 'Co-op Prison Escape Saga',
       description:
-        'Complete co-op prison break series following Leo and Vincent from lockup escape to high-stakes fugitive action in Tamil gameplay.',
+        'Complete co-op prison break series following Leo and Vincent from cellblock escape to fugitive action.',
       artwork: aWayOutArt,
-      episodeCountLabel: '2 Full Parts • 6h 35m',
+      episodeCountLabel: '2 Parts · 6h 35m',
       leadVideoId: '2MXZR4F3nVg',
       playlistUrl: 'https://www.youtube.com/watch?v=2MXZR4F3nVg&list=PLB3a1QzVGoGQ',
       episodes: [
         {
           videoId: 'CnYECGfKEKg',
-          title: 'A WAY OUT LIVE Part-1 | Prison Escape Begins',
+          title: 'A Way Out Live Part 1 — Prison Escape Begins',
           duration: '2:58:43',
         },
         {
           videoId: '2MXZR4F3nVg',
-          title: 'A WAY OUT LIVE Part-2 | Prison Breakout Continues',
+          title: 'A Way Out Live Part 2 — Prison Breakout Continues',
           duration: '3:37:13',
         },
       ],
@@ -479,10 +402,10 @@ export const siteConfig = {
   ] as PlaylistItem[],
 
   community: {
-    eyebrow: '07 // JOIN THE HARI COMMUNITY',
-    heading: 'JOIN THE HARI HQ COMMUNITY.',
+    eyebrow: 'Community',
+    heading: 'Connect with HARI HQ',
     description:
-      "Subscribe and let's make every moment legendary! Join the squad on Discord, follow updates on X, and catch live streams on YouTube and Kick.",
+      'Jump into squad matchmaking on Discord, catch live notifications on X, and follow broadcasts across YouTube and Kick.',
   },
 
   socials: [
@@ -492,8 +415,8 @@ export const siteConfig = {
       handle: '@ItsHariHQ',
       url: 'https://www.youtube.com/@ItsHariHQ',
       description:
-        'Subscribe for BGMI, GTA V, co-op story campaigns, playlists, and livestreams.',
-      cta: 'Subscribe Now',
+        'Primary home for BGMI, GTA V, co-op story playlists, and livestreams.',
+      cta: 'Visit YouTube',
     },
     {
       id: 'discord',
@@ -501,7 +424,7 @@ export const siteConfig = {
       handle: 'discord.gg/TafYG9EnCR',
       url: 'https://discord.gg/TafYG9EnCR',
       description:
-        'Join squad matchmaking, stream pings, game nights, and community voice lobbies.',
+        'Squad voice lobbies, stream pings, and co-op community nights.',
       cta: 'Join Discord',
     },
     {
@@ -510,7 +433,7 @@ export const siteConfig = {
       handle: '@itsHariHQ',
       url: 'https://x.com/itsHariHQ',
       description:
-        'Real-time stream alerts, schedule drops, and gaming updates.',
+        'Go-live alerts, short highlights, and channel announcements.',
       cta: 'Follow on X',
     },
     {

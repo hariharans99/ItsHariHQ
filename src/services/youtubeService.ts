@@ -2,236 +2,187 @@ import { siteConfig } from '../config/siteConfig';
 import type {
   ChannelStats,
   LiveStatusData,
-  PlaylistItem,
-  VideoCategory,
   VideoItem,
 } from '../types/content';
 
-const YT_API_BASE = 'https://www.googleapis.com/youtube/v3';
-
-export function isYouTubeApiConfigured(): boolean {
-  const key = import.meta.env.VITE_YOUTUBE_API_KEY;
-  return typeof key === 'string' && key.trim().length > 10;
+export interface YouTubeFeedPayload {
+  stats: ChannelStats;
+  liveStatus: LiveStatusData;
+  videos: VideoItem[];
+  isLiveSynced: boolean;
 }
 
-function getApiKey(): string {
-  return (import.meta.env.VITE_YOUTUBE_API_KEY ?? '').trim();
+interface ApiYouTubeResponse {
+  stats?: {
+    subscribers: number;
+    totalViews: number;
+    videosUploaded: number;
+    lastUpdated: string;
+  } | null;
+  liveStatus?: LiveStatusData;
+  videos?: VideoItem[];
+  feedAvailable?: boolean;
 }
 
-function inferVideoCategory(title: string): Exclude<VideoCategory, 'All Videos'> {
-  const lower = title.toLowerCase();
-  if (
-    lower.includes('ollama') ||
-    lower.includes('gemma') ||
-    lower.includes('streamer.bot') ||
-    /\bai\b/i.test(title)
-  ) {
-    return 'Stream Tech & AI';
-  }
-  if (
-    lower.includes('it takes two') ||
-    lower.includes('a way out') ||
-    lower.includes('anomaly') ||
-    lower.includes('green hell') ||
-    lower.includes('horror') ||
-    lower.includes('co-op')
-  ) {
-    return 'Co-op & Horror';
-  }
-  return 'Action & Battlegrounds';
+function normalizedWords(title: string): string[] {
+  return title
+    .toLowerCase()
+    .replace(/\bpart[-\s]+(\d+)\b/g, 'part$1')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
 }
 
-function formatDate(iso: string): string {
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return iso;
-  return date.toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  });
+function mirrorKey(title: string): string {
+  const words = normalizedWords(title);
+  // Keep episode/part token distinct so Part 1 & Part 2 never collapse into one
+  const partToken = words.find((w) => /^part\d+$/.test(w)) ?? '';
+  const head = words.slice(0, 2).join(' ');
+  return partToken ? `${head}::${partToken}` : head;
 }
 
-export async function fetchYouTubeChannelStats(
-  signal?: AbortSignal,
-): Promise<ChannelStats> {
-  if (!isYouTubeApiConfigured()) {
-    return {
-      subscribers: siteConfig.statsBaseline.subscribers,
-      totalViews: siteConfig.statsBaseline.totalViews,
-      videosUploaded: siteConfig.statsBaseline.videosUploaded,
-      gamesFeatured: siteConfig.featuredGames.length,
-      source: 'config-snapshot',
-      lastUpdated: siteConfig.statsBaseline.snapshotDate,
-    };
+function exactStemKey(title: string): string {
+  return normalizedWords(title).slice(0, 5).join(' ');
+}
+
+function mergeWithCuratedArchive(feedVideos: VideoItem[]): VideoItem[] {
+  const curatedById = new Map(siteConfig.videos.map((v) => [v.videoId, v]));
+
+  // Upgrade matched RSS items with curated titles/durations while keeping fresh RSS views
+  const combined: Array<VideoItem & { isCurated: boolean }> = [];
+  const seenIds = new Set<string>();
+
+  for (const item of feedVideos) {
+    if (seenIds.has(item.videoId)) continue;
+    seenIds.add(item.videoId);
+    const curated = curatedById.get(item.videoId);
+    if (curated) {
+      combined.push({
+        ...item,
+        title: curated.title,
+        duration: curated.duration || item.duration,
+        viewCount: item.viewCount || curated.viewCount,
+        description: curated.description,
+        category: curated.category,
+        isCurated: true,
+      });
+    } else {
+      combined.push({ ...item, isCurated: false });
+    }
   }
 
-  const key = getApiKey();
-  const url = `${YT_API_BASE}/channels?part=statistics&id=${siteConfig.brand.channelId}&key=${encodeURIComponent(key)}`;
-  const res = await fetch(url, { signal });
-  if (!res.ok) {
-    throw new Error(`YouTube channel API returned ${res.status}`);
-  }
-  const data = await res.json();
-  const stats = data?.items?.[0]?.statistics;
-  if (!stats) {
-    throw new Error('No channel statistics returned from YouTube API');
+  for (const curated of siteConfig.videos) {
+    if (seenIds.has(curated.videoId)) continue;
+    seenIds.add(curated.videoId);
+    combined.push({ ...curated, isCurated: true });
   }
 
-  return {
-    subscribers: Number(stats.subscriberCount) || siteConfig.statsBaseline.subscribers,
-    totalViews: Number(stats.viewCount) || siteConfig.statsBaseline.totalViews,
-    videosUploaded: Number(stats.videoCount) || siteConfig.statsBaseline.videosUploaded,
-    gamesFeatured: siteConfig.featuredGames.length,
-    source: 'youtube-api',
-    lastUpdated: 'Live via YouTube Data API v3',
+  const byNewest = (a: VideoItem, b: VideoItem) => {
+    const tA = Date.parse(a.publishedAt);
+    const tB = Date.parse(b.publishedAt);
+    return (Number.isFinite(tB) ? tB : 0) - (Number.isFinite(tA) ? tA : 0);
   };
+
+  const curatedItems = combined.filter((v) => v.isCurated).sort(byNewest);
+  const feedOnlyItems = combined.filter((v) => !v.isCurated).sort(byNewest);
+
+  const merged: VideoItem[] = [];
+  const keptByTopic: Array<{ key: string; time: number }> = [];
+  const seenExactOrGeneric = new Set<string>();
+
+  const registerIfDistinct = (
+    item: VideoItem & { isCurated: boolean },
+  ) => {
+    const { isCurated, ...video } = item;
+    const key = mirrorKey(video.title);
+    const stem = exactStemKey(video.title);
+    const shortGeneric = normalizedWords(video.title).length <= 3;
+    const time = Date.parse(video.publishedAt);
+
+    // Collapse same-topic dual-stream mirrors within 3 days (keeping distinct Part 1 vs Part 2)
+    const hasRecentTwin =
+      key &&
+      Number.isFinite(time) &&
+      keptByTopic.some(
+        (entry) =>
+          entry.key === key && Math.abs(entry.time - time) <= 3 * 86_400_000,
+      );
+    if (hasRecentTwin) return;
+
+    // Collapse repeated non-curated identical stems or ultra-short generic titles ("BGMI Live")
+    if (!isCurated && ((stem && seenExactOrGeneric.has(stem)) || (shortGeneric && key && seenExactOrGeneric.has(key)))) {
+      return;
+    }
+
+    if (key && Number.isFinite(time)) keptByTopic.push({ key, time });
+    if (stem) seenExactOrGeneric.add(stem);
+    if (shortGeneric && key) seenExactOrGeneric.add(key);
+    merged.push(video);
+  };
+
+  for (const item of curatedItems) registerIfDistinct(item);
+  for (const item of feedOnlyItems) registerIfDistinct(item);
+
+  return merged.sort(byNewest);
 }
 
-export async function fetchGenuineLiveStatus(
+export async function fetchChannelFeed(
   signal?: AbortSignal,
-): Promise<LiveStatusData> {
-  if (!isYouTubeApiConfigured()) {
-    return {
+): Promise<YouTubeFeedPayload | null> {
+  try {
+    const res = await fetch('/api/youtube', {
+      signal,
+      headers: { Accept: 'application/json' },
+    });
+
+    const contentType = res.headers.get('content-type') ?? '';
+    if (!res.ok || !contentType.includes('application/json')) {
+      return null;
+    }
+
+    const data = (await res.json()) as ApiYouTubeResponse;
+
+    const stats: ChannelStats = data.stats
+      ? {
+          subscribers:
+            data.stats.subscribers || siteConfig.statsBaseline.subscribers,
+          totalViews:
+            data.stats.totalViews || siteConfig.statsBaseline.totalViews,
+          videosUploaded:
+            data.stats.videosUploaded || siteConfig.statsBaseline.videosUploaded,
+          gamesFeatured: siteConfig.featuredGames.length,
+          source: 'youtube-api',
+          lastUpdated: data.stats.lastUpdated || 'Live YouTube totals',
+        }
+      : {
+          subscribers: siteConfig.statsBaseline.subscribers,
+          totalViews: siteConfig.statsBaseline.totalViews,
+          videosUploaded: siteConfig.statsBaseline.videosUploaded,
+          gamesFeatured: siteConfig.featuredGames.length,
+          source: 'snapshot',
+          lastUpdated: siteConfig.statsBaseline.snapshotDate,
+        };
+
+    const liveStatus: LiveStatusData = data.liveStatus ?? {
       isLive: false,
       liveVideoId: null,
       liveTitle: null,
       source: 'standby',
     };
-  }
 
-  const key = getApiKey();
-  const url = `${YT_API_BASE}/search?part=snippet&channelId=${siteConfig.brand.channelId}&eventType=live&type=video&maxResults=1&key=${encodeURIComponent(key)}`;
-  const res = await fetch(url, { signal });
-  if (!res.ok) {
-    return {
-      isLive: false,
-      liveVideoId: null,
-      liveTitle: null,
-      source: 'standby',
-    };
-  }
-
-  const data = await res.json();
-  const liveItem = data?.items?.[0];
-  const liveVideoId = liveItem?.id?.videoId;
-
-  if (!liveVideoId) {
-    return {
-      isLive: false,
-      liveVideoId: null,
-      liveTitle: null,
-      source: 'youtube-api',
-    };
-  }
-
-  return {
-    isLive: true,
-    liveVideoId,
-    liveTitle: liveItem?.snippet?.title ?? 'HARI HQ Live Stream',
-    source: 'youtube-api',
-  };
-}
-
-export async function fetchLatestYouTubeVideos(
-  signal?: AbortSignal,
-): Promise<VideoItem[]> {
-  if (!isYouTubeApiConfigured()) {
-    return [...siteConfig.videos];
-  }
-
-  const key = getApiKey();
-  const uploadsPlaylistId = siteConfig.brand.channelId.replace(/^UC/, 'UU');
-  const url = `${YT_API_BASE}/playlistItems?part=snippet&playlistId=${uploadsPlaylistId}&maxResults=12&key=${encodeURIComponent(key)}`;
-  const res = await fetch(url, { signal });
-  if (!res.ok) {
-    return [...siteConfig.videos];
-  }
-
-  const data = await res.json();
-  const items = Array.isArray(data?.items) ? data.items : [];
-  if (items.length === 0) {
-    return [...siteConfig.videos];
-  }
-
-  return items.map((item: {
-    id: string;
-    snippet?: {
-      title?: string;
-      publishedAt?: string;
-      description?: string;
-      resourceId?: { videoId?: string };
-      thumbnails?: { maxres?: { url?: string }; high?: { url?: string } };
-    };
-  }) => {
-    const snippet = item.snippet ?? {};
-    const videoId = snippet.resourceId?.videoId ?? '';
-    const title = snippet.title ?? 'HARI HQ Upload';
-    const publishedAt = snippet.publishedAt ?? '';
+    const videos =
+      Array.isArray(data.videos) && data.videos.length > 0
+        ? mergeWithCuratedArchive(data.videos)
+        : [...siteConfig.videos];
 
     return {
-      id: item.id || videoId,
-      videoId,
-      title,
-      publishedAt,
-      displayDate: formatDate(publishedAt),
-      duration: 'HD',
-      category: inferVideoCategory(title),
-      thumbnailUrl: snippet.thumbnails?.maxres?.url || snippet.thumbnails?.high?.url,
-      description: snippet.description?.slice(0, 140),
+      stats,
+      liveStatus,
+      videos,
+      isLiveSynced: Boolean(data.feedAvailable),
     };
-  });
-}
-
-export async function fetchYouTubePlaylists(
-  signal?: AbortSignal,
-): Promise<PlaylistItem[]> {
-  if (!isYouTubeApiConfigured()) {
-    return [...siteConfig.playlists];
+  } catch {
+    return null;
   }
-
-  const key = getApiKey();
-  const url = `${YT_API_BASE}/playlists?part=snippet,contentDetails&channelId=${siteConfig.brand.channelId}&maxResults=12&key=${encodeURIComponent(key)}`;
-  const res = await fetch(url, { signal });
-  if (!res.ok) {
-    return [...siteConfig.playlists];
-  }
-
-  const data = await res.json();
-  const items = Array.isArray(data?.items) ? data.items : [];
-  if (items.length === 0) {
-    return [...siteConfig.playlists];
-  }
-
-  return items.map((item: {
-    id: string;
-    snippet?: {
-      title?: string;
-      description?: string;
-      thumbnails?: { maxres?: { url?: string }; high?: { url?: string } };
-    };
-    contentDetails?: { itemCount?: number };
-  }) => {
-    const existing = siteConfig.playlists.find((p) => p.playlistId === item.id);
-    const count = item.contentDetails?.itemCount ?? existing?.episodes.length ?? 0;
-
-    return {
-      id: item.id,
-      playlistId: item.id,
-      title: item.snippet?.title ?? existing?.title ?? 'Playlist',
-      subtitle: existing?.subtitle ?? 'YouTube Series',
-      description:
-        item.snippet?.description?.trim() ||
-        existing?.description ||
-        'Watch the complete series on HARI HQ.',
-      artwork:
-        existing?.artwork ||
-        item.snippet?.thumbnails?.maxres?.url ||
-        item.snippet?.thumbnails?.high?.url ||
-        '',
-      episodeCountLabel: `${count} Episode${count === 1 ? '' : 's'}`,
-      leadVideoId: existing?.leadVideoId ?? '',
-      playlistUrl: `https://www.youtube.com/playlist?list=${item.id}`,
-      episodes: existing?.episodes ?? [],
-    };
-  });
 }

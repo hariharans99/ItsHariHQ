@@ -1,7 +1,6 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import { GameCard } from '../components/GameCard';
 import { SectionHeader } from '../components/SectionHeader';
-import { TiltGameCard } from '../components/TiltGameCard';
 import { siteConfig } from '../config/siteConfig';
 import type { GameCategory } from '../types/content';
 
@@ -62,22 +61,20 @@ export const FeaturedGamesSection: React.FC<FeaturedGamesSectionProps> = ({
   };
 
   return (
-    <section id="games" className="relative scroll-mt-20 py-20 sm:py-28">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D4AF37]/40 to-transparent"
-      />
-
+    <section
+      id="games"
+      className="relative scroll-mt-20 border-t border-white/[0.06] py-16 sm:py-24"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <SectionHeader
-            eyebrow="02 // FEATURED GAMES"
-            title="WORLDS WE CONQUER."
-            description="Explore the core lineup of multiplayer shooters, co-op story campaigns, survival horror challenges, and high-score streams featured on HARI HQ."
+            eyebrow="Game roster"
+            title="Featured games"
+            description="Competitive shooters, co-op story campaigns, survival horror runs, and endurance streams on HARI HQ."
           />
 
-          <p className="font-mono-hud text-xs tracking-wider text-zinc-400 uppercase">
-            Showing {filteredGames.length} / {siteConfig.featuredGames.length} Titles
+          <p className="tabular-nums text-xs font-medium text-zinc-400">
+            Showing {filteredGames.length} of {siteConfig.featuredGames.length} titles
           </p>
         </div>
 
@@ -85,7 +82,7 @@ export const FeaturedGamesSection: React.FC<FeaturedGamesSectionProps> = ({
         <div
           role="tablist"
           aria-label="Filter games by genre"
-          className="mt-10 flex flex-wrap gap-2"
+          className="mt-8 flex flex-wrap gap-2"
         >
           {siteConfig.gameCategories.map((category, index) => {
             const active = selectedCategory === category;
@@ -102,25 +99,18 @@ export const FeaturedGamesSection: React.FC<FeaturedGamesSectionProps> = ({
                 tabIndex={active ? 0 : -1}
                 onClick={() => setSelectedCategory(category)}
                 onKeyDown={(e) => handleTabKeyDown(e, index)}
-                className={`font-heading relative inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold tracking-wider uppercase transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F7E29C] ${
+                className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F7E29C] cursor-pointer ${
                   active
-                    ? 'text-[#050505]'
-                    : 'border border-[#D4AF37]/20 bg-white/[0.03] text-zinc-300 hover:border-[#F7E29C]/55 hover:text-[#F7E29C]'
+                    ? 'bg-[#F7E29C] text-[#070708]'
+                    : 'border border-white/10 bg-white/[0.03] text-zinc-300 hover:border-[#D4AF37]/45 hover:text-white'
                 }`}
               >
-                {active && (
-                  <motion.span
-                    layoutId="activeGameFilter"
-                    transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                    className="pointer-events-none absolute inset-0 rounded-xl bg-gradient-to-r from-[#F7E29C] via-[#D4AF37] to-[#A67C1E] shadow-[0_0_24px_rgba(212,175,55,0.4)]"
-                  />
-                )}
-                <span className="pointer-events-none relative z-10">{category}</span>
+                <span>{category}</span>
                 <span
-                  className={`font-mono-hud pointer-events-none relative z-10 rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${
+                  className={`tabular-nums rounded px-1.5 py-0.5 text-[11px] font-medium ${
                     active
-                      ? 'bg-[#050505]/15 text-[#050505]'
-                      : 'bg-[#D4AF37]/10 text-[#F7E29C]/85'
+                      ? 'bg-[#070708]/12 text-[#070708]'
+                      : 'bg-white/[0.06] text-zinc-400'
                   }`}
                 >
                   {count}
@@ -130,19 +120,16 @@ export const FeaturedGamesSection: React.FC<FeaturedGamesSectionProps> = ({
           })}
         </div>
 
-        {/* Games Grid */}
-        <motion.div
-          layout
-          className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
-        >
+        {/* Symmetrical 4-column desktop roster (4 x 2 = 8) */}
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {filteredGames.map((game) => (
-            <TiltGameCard
+            <GameCard
               key={game.id}
               game={game}
               onPlayVideo={onPlayVideo}
             />
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

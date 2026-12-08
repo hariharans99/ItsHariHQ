@@ -25,22 +25,22 @@ const iconMap: Record<
 
 export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenPrivacy }) => {
   return (
-    <footer className="relative border-t border-[#D4AF37]/20 bg-[#040405] pt-16 pb-10">
+    <footer className="relative border-t border-white/[0.08] bg-[#050506] pt-14 pb-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-12">
-          {/* Brand Column */}
+          {/* Brand */}
           <div className="md:col-span-5">
             <a href="#home" aria-label="Back to top">
-              <BrandLogo size="lg" showTagline animated />
+              <BrandLogo size="lg" showTagline />
             </a>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-zinc-400">
-              {siteConfig.brand.heroSupport} Official home for live gameplay, co-op story playlists, and community gaming adventures.
+              Official home for @ItsHariHQ live streams, co-op story campaigns, competitive squads, and stream tech builds.
             </p>
           </div>
 
-          {/* Navigation Column */}
+          {/* Navigation */}
           <div className="md:col-span-3">
-            <h3 className="font-mono-hud text-xs font-semibold tracking-[0.2em] text-[#D4AF37] uppercase">
+            <h3 className="text-xs font-semibold tracking-wide text-[#F7E29C]">
               Navigation
             </h3>
             <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm">
@@ -48,7 +48,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenPrivacy }) =
                 <li key={item.href}>
                   <a
                     href={item.href}
-                    className="text-zinc-400 transition-colors hover:text-[#F7E29C]"
+                    className="text-zinc-400 transition-colors hover:text-white"
                   >
                     {item.label}
                   </a>
@@ -57,18 +57,18 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenPrivacy }) =
               <li>
                 <a
                   href="#live"
-                  className="text-zinc-400 transition-colors hover:text-[#F7E29C]"
+                  className="text-zinc-400 transition-colors hover:text-white"
                 >
-                  Live Stream
+                  Live Broadcast
                 </a>
               </li>
             </ul>
           </div>
 
-          {/* Socials Column */}
+          {/* Platforms */}
           <div className="md:col-span-4">
-            <h3 className="font-mono-hud text-xs font-semibold tracking-[0.2em] text-[#F7E29C] uppercase">
-              Connect Across Platforms
+            <h3 className="text-xs font-semibold tracking-wide text-[#F7E29C]">
+              Platforms
             </h3>
             <div className="mt-4 flex flex-wrap gap-2.5">
               {siteConfig.socials.map((social) => {
@@ -81,34 +81,36 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenPrivacy }) =
                     rel="noopener noreferrer"
                     aria-label={`${social.label} (${social.handle})`}
                     title={social.label}
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#D4AF37]/25 bg-white/[0.03] text-zinc-300 transition-all hover:border-[#F7E29C]/70 hover:bg-[#D4AF37]/15 hover:text-[#F7E29C]"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/12 bg-white/[0.03] text-zinc-300 transition-colors hover:border-[#D4AF37]/60 hover:text-[#F7E29C]"
                   >
                     <Icon className="h-4 w-4" />
                   </a>
                 );
               })}
             </div>
-            <p className="font-mono-hud mt-4 text-xs text-zinc-500">
-              {siteConfig.brand.tagline}
+            <p className="mt-4 text-xs text-zinc-400">
+              {siteConfig.brand.location} · {siteConfig.brand.languages.join(' & ')}
             </p>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[#D4AF37]/15 pt-8 text-xs text-zinc-500 sm:flex-row">
-          <p>© {new Date().getFullYear()} {siteConfig.brand.name}. All rights reserved.</p>
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/[0.08] pt-8 text-xs text-zinc-400 sm:flex-row">
+          <p>
+            © {new Date().getFullYear()} {siteConfig.brand.name}. All rights reserved.
+          </p>
           <div className="flex items-center gap-6">
             <a
               href={siteConfig.brand.youtubeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#F7E29C] transition-colors"
+              className="transition-colors hover:text-[#F7E29C]"
             >
               YouTube ({siteConfig.brand.handle})
             </a>
             <button
               type="button"
               onClick={onOpenPrivacy}
-              className="hover:text-[#F7E29C] transition-colors cursor-pointer"
+              className="transition-colors hover:text-[#F7E29C] cursor-pointer"
             >
               Privacy Policy
             </button>

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://itsharihq.com/sitemap.xml
+Sitemap: https://itsharihq.vercel.app/sitemap.xml

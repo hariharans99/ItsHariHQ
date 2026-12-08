@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Calendar, ExternalLink, Play } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { ArrowUpRight, Play } from 'lucide-react';
 import { getYoutubeThumbnail, getYoutubeWatchUrl } from '../config/siteConfig';
 import type { VideoItem } from '../types/content';
 
@@ -9,81 +9,105 @@ interface VideoCardProps {
 }
 
 export const VideoCard: React.FC<VideoCardProps> = ({ video, onPlay }) => {
-  const [imgSrc, setImgSrc] = useState(
-    video.thumbnailUrl || getYoutubeThumbnail(video.videoId, 'maxresdefault'),
-  );
+  const preferredThumb =
+    video.thumbnailUrl || getYoutubeThumbnail(video.videoId, 'maxresdefault');
+  const [imgSrc, setImgSrc] = useState(preferredThumb);
 
-  const handleImageError = () => {
+  useEffect(() => {
+    setImgSrc(
+      video.thumbnailUrl || getYoutubeThumbnail(video.videoId, 'maxresdefault'),
+    );
+  }, [video.videoId, video.thumbnailUrl]);
+
+  const fallbackToHq = () => {
     const fallback = getYoutubeThumbnail(video.videoId, 'hqdefault');
     if (imgSrc !== fallback) {
       setImgSrc(fallback);
     }
   };
 
+  const hasValidDuration =
+    Boolean(video.duration) &&
+    video.duration !== 'Stream / Video' &&
+    video.duration !== 'Stream Replay';
+
   return (
-    <article className="glass-panel glass-panel-hover group flex flex-col overflow-hidden rounded-2xl">
-      <div className="relative aspect-video w-full overflow-hidden bg-[#050505]">
+    <article className="surface-card surface-card-hover group flex flex-col overflow-hidden rounded-xl">
+      <div className="relative aspect-video w-full overflow-hidden bg-[#0a0a0c]">
         <img
           src={imgSrc}
           alt={video.title}
           loading="lazy"
-          onError={handleImageError}
-          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          onError={fallbackToHq}
+          onLoad={(e) => {
+            if (e.currentTarget.naturalWidth <= 120) {
+              fallbackToHq();
+            }
+          }}
+          className="h-full w-full object-cover brightness-[0.88] saturate-[0.84] transition-all duration-500 ease-out group-hover:scale-[1.04] group-hover:brightness-100 group-hover:saturate-100"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#09090b] via-transparent to-black/35 opacity-85" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0e0e11] via-black/15 to-black/25" />
 
-        <span className="font-mono-hud absolute right-3 bottom-3 rounded-md border border-[#D4AF37]/25 bg-black/85 px-2 py-0.5 text-[11px] font-semibold text-[#F7E29C] backdrop-blur-sm">
-          {video.duration}
-        </span>
-
-        <span className="font-mono-hud absolute top-3 left-3 rounded-full border border-[#D4AF37]/35 bg-[#050505]/85 px-2.5 py-0.5 text-[10px] font-medium tracking-wider text-[#F7E29C] uppercase backdrop-blur-md">
-          {video.category}
-        </span>
+        {hasValidDuration && (
+          <span className="tabular-nums absolute right-3 bottom-3 rounded-md border border-white/12 bg-[#070708]/92 px-2 py-0.5 text-xs font-medium text-[#F7E29C]">
+            {video.duration}
+          </span>
+        )}
 
         <button
           type="button"
           onClick={() => onPlay(video.videoId, video.title)}
-          aria-label={`Play ${video.title} in theater player`}
-          className="absolute inset-0 flex items-center justify-center bg-black/25 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus:opacity-100 cursor-pointer"
+          aria-label={`Play ${video.title} in video player`}
+          className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 transition-opacity duration-200 group-hover:opacity-100 focus-visible:opacity-100 cursor-pointer"
         >
-          <span className="btn-gold-foil flex h-13 w-13 items-center justify-center rounded-full border border-[#F7E29C]/60 shadow-[0_0_28px_rgba(212,175,55,0.65)] transition-transform duration-300 group-hover:scale-110">
-            <Play className="ml-0.5 h-5 w-5 fill-[#050505]" />
+          <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[#F7E29C]/70 bg-[#070708]/90 text-[#F7E29C] shadow-lg transition-transform duration-200 group-hover:scale-105">
+            <Play className="ml-0.5 h-4 w-4 fill-current" />
           </span>
         </button>
       </div>
 
-      <div className="flex flex-1 flex-col justify-between gap-3 p-5">
+      <div className="flex flex-1 flex-col justify-between gap-4 p-5">
         <div>
-          <div className="font-mono-hud mb-2 flex items-center justify-between gap-2 text-[11px] text-zinc-400">
-            <span className="inline-flex items-center gap-1.5">
-              <Calendar className="h-3.5 w-3.5 text-[#D4AF37]" />
-              {video.displayDate}
+          <div className="tabular-nums flex items-center justify-between gap-2 text-xs text-zinc-400">
+            <span className="truncate font-medium text-[#D4AF37]">
+              {video.category}
             </span>
-            {video.viewCount && <span>{video.viewCount}</span>}
+            <span className="shrink-0">
+              {video.displayDate}
+              {video.viewCount ? ` · ${video.viewCount}` : ''}
+            </span>
           </div>
 
-          <h3 className="font-heading line-clamp-2 text-base font-bold leading-snug text-white transition-colors group-hover:text-[#F7E29C]">
-            {video.title}
+          <h3 className="font-display mt-2 line-clamp-2 text-base font-semibold leading-snug text-white transition-colors group-hover:text-[#F7E29C]">
+            <button
+              type="button"
+              onClick={() => onPlay(video.videoId, video.title)}
+              className="text-left focus:outline-none focus-visible:underline cursor-pointer"
+            >
+              {video.title}
+            </button>
           </h3>
         </div>
 
-        <div className="flex items-center gap-2 border-t border-[#D4AF37]/15 pt-2">
+        <div className="flex items-center justify-between gap-3 border-t border-white/[0.07] pt-3.5 text-xs">
           <button
             type="button"
             onClick={() => onPlay(video.videoId, video.title)}
-            className="btn-gold-foil font-heading inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold tracking-wider uppercase cursor-pointer"
+            className="inline-flex items-center gap-1.5 font-semibold text-[#F7E29C] transition-colors hover:text-white cursor-pointer"
           >
-            <Play className="h-3.5 w-3.5 fill-[#050505]" />
-            Play Video
+            <Play className="h-3.5 w-3.5 fill-current" />
+            <span>Watch video</span>
           </button>
+
           <a
             href={getYoutubeWatchUrl(video.videoId)}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-heading inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#D4AF37]/25 px-3 py-2 text-xs font-semibold tracking-wider text-zinc-300 uppercase transition-colors hover:border-[#F7E29C]/60 hover:text-[#F7E29C]"
+            aria-label={`Open ${video.title} on YouTube`}
+            className="inline-flex items-center gap-1 font-medium text-zinc-400 transition-colors hover:text-white"
           >
-            Watch on YouTube
-            <ExternalLink className="h-3.5 w-3.5" />
+            <span>YouTube</span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
         </div>
       </div>

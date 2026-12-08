@@ -55,15 +55,6 @@ export interface PlaylistItem {
   episodes: PlaylistEpisode[];
 }
 
-export interface StreamScheduleSlot {
-  id: string;
-  day: string;
-  time: string;
-  title: string;
-  game: string;
-  mode: string;
-}
-
 export interface SocialLinkItem {
   id: 'youtube' | 'discord' | 'x' | 'kick';
   label: string;
@@ -78,7 +69,7 @@ export interface ChannelStats {
   totalViews: number;
   videosUploaded: number;
   gamesFeatured: number;
-  source: 'youtube-api' | 'config-snapshot';
+  source: 'youtube-api' | 'snapshot';
   lastUpdated: string;
 }
 
@@ -86,7 +77,7 @@ export interface LiveStatusData {
   isLive: boolean;
   liveVideoId: string | null;
   liveTitle: string | null;
-  source: 'youtube-api' | 'standby';
+  source: 'youtube-live' | 'standby';
 }
 
 export interface TheaterMedia {
