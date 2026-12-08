@@ -2,9 +2,7 @@ import React from 'react';
 import { BrandLogo } from '../components/BrandLogo';
 import {
   DiscordIcon,
-  InstagramIcon,
   KickIcon,
-  TwitchIcon,
   XIcon,
   YouTubeIcon,
 } from '../components/SocialIcons';
@@ -21,10 +19,8 @@ const iconMap: Record<
 > = {
   youtube: YouTubeIcon,
   discord: DiscordIcon,
-  instagram: InstagramIcon,
   x: XIcon,
   kick: KickIcon,
-  twitch: TwitchIcon,
 };
 
 export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenPrivacy }) => {
@@ -38,7 +34,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenPrivacy }) =
               <BrandLogo size="lg" showTagline animated />
             </a>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
-              {siteConfig.brand.heroSupport} Official home for live gameplay, co-op story campaigns, horror runs, and next-gen interactive streams.
+              {siteConfig.brand.heroSupport} Official home for live gameplay, co-op story playlists, and community gaming adventures.
             </p>
           </div>
 

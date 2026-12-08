@@ -116,9 +116,9 @@ export const ChannelStatsSection: React.FC<ChannelStatsSectionProps> = ({
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHeader
-            eyebrow="05 // CHANNEL TELEMETRY"
+            eyebrow="06 // CHANNEL TELEMETRY"
             title="GROWING EVERY STREAM."
-            description="Authentic TN29LIVE channel metrics synced directly from YouTube Data API v3 when configured, or from our editable channel baseline."
+            description="Authentic HARI HQ channel metrics synced directly from YouTube Data API v3 when configured, or from our editable channel baseline."
           />
 
           <span className="font-mono-hud inline-flex items-center gap-2 self-start rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-[11px] text-slate-300 lg:self-auto">

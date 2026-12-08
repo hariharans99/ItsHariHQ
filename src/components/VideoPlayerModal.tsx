@@ -1,21 +1,26 @@
 import React, { useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ExternalLink, X } from 'lucide-react';
-import { getYoutubeEmbedUrl, getYoutubeWatchUrl } from '../config/siteConfig';
+import {
+  getYoutubeEmbedUrl,
+  getYoutubePlaylistEmbedUrl,
+  getYoutubeWatchUrl,
+} from '../config/siteConfig';
+import type { TheaterMedia } from '../types/content';
 
 interface VideoPlayerModalProps {
-  video: { videoId: string; title: string } | null;
+  media: TheaterMedia | null;
   onClose: () => void;
 }
 
 export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
-  video,
+  media,
   onClose,
 }) => {
   const closeBtnRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    if (!video) return;
+    if (!media) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     closeBtnRef.current?.focus();
@@ -29,11 +34,23 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [video, onClose]);
+  }, [media, onClose]);
+
+  const embedSrc = media?.playlistId
+    ? getYoutubePlaylistEmbedUrl(media.playlistId, true)
+    : media?.videoId
+    ? getYoutubeEmbedUrl(media.videoId, true)
+    : '';
+
+  const externalUrl = media?.playlistId
+    ? `https://www.youtube.com/playlist?list=${media.playlistId}`
+    : media?.videoId
+    ? getYoutubeWatchUrl(media.videoId)
+    : '';
 
   return (
     <AnimatePresence>
-      {video && (
+      {media && embedSrc && (
         <motion.div
           role="dialog"
           aria-modal="true"
@@ -55,26 +72,28 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
             <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-4">
               <div className="min-w-0">
                 <span className="font-mono-hud text-[10px] tracking-[0.22em] text-cyan-400 uppercase">
-                  TN29LIVE // THEATER PLAYER
+                  HARI HQ // {media.playlistId ? 'PLAYLIST PLAYER' : 'THEATER PLAYER'}
                 </span>
                 <h3
                   id="video-modal-title"
                   className="font-heading truncate text-base font-bold text-white sm:text-lg"
                 >
-                  {video.title}
+                  {media.title}
                 </h3>
               </div>
 
               <div className="flex shrink-0 items-center gap-2">
-                <a
-                  href={getYoutubeWatchUrl(video.videoId)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-heading hidden items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-slate-200 uppercase hover:border-blue-400/50 hover:text-white sm:inline-flex"
-                >
-                  Open YouTube
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
+                {externalUrl && (
+                  <a
+                    href={externalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-heading hidden items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-slate-200 uppercase hover:border-blue-400/50 hover:text-white sm:inline-flex"
+                  >
+                    Open YouTube
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                )}
                 <button
                   ref={closeBtnRef}
                   type="button"
@@ -89,8 +108,9 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
 
             <div className="relative aspect-video w-full bg-black">
               <iframe
-                src={getYoutubeEmbedUrl(video.videoId, true)}
-                title={video.title}
+                src={embedSrc}
+                title={media.title}
+                referrerPolicy="strict-origin-when-cross-origin"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; compute-pressure"
                 allowFullScreen
                 className="h-full w-full border-0"

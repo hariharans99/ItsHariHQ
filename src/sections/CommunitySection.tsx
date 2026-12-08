@@ -4,9 +4,7 @@ import { MagneticButton } from '../components/MagneticButton';
 import { SectionHeader } from '../components/SectionHeader';
 import {
   DiscordIcon,
-  InstagramIcon,
   KickIcon,
-  TwitchIcon,
   XIcon,
   YouTubeIcon,
 } from '../components/SocialIcons';
@@ -19,19 +17,15 @@ const iconByPlatform: Record<
 > = {
   youtube: YouTubeIcon,
   discord: DiscordIcon,
-  instagram: InstagramIcon,
   x: XIcon,
   kick: KickIcon,
-  twitch: TwitchIcon,
 };
 
 const accentByPlatform: Record<SocialLinkItem['id'], string> = {
   youtube: 'hover:border-red-500/50 hover:shadow-[0_0_30px_rgba(239,68,68,0.18)]',
   discord: 'hover:border-indigo-400/50 hover:shadow-[0_0_30px_rgba(129,140,248,0.22)]',
-  instagram: 'hover:border-pink-400/50 hover:shadow-[0_0_30px_rgba(244,114,182,0.2)]',
   x: 'hover:border-blue-400/50 hover:shadow-[0_0_30px_rgba(59,130,246,0.2)]',
   kick: 'hover:border-emerald-400/50 hover:shadow-[0_0_30px_rgba(52,211,153,0.18)]',
-  twitch: 'hover:border-purple-400/50 hover:shadow-[0_0_30px_rgba(168,85,247,0.24)]',
 };
 
 export const CommunitySection: React.FC = () => {
@@ -65,7 +59,7 @@ export const CommunitySection: React.FC = () => {
                 Official Discord &amp; YouTube Squad
               </span>
               <h3 className="font-display mt-3 text-2xl font-bold text-white sm:text-3xl">
-                SQUAD UP WITH TN29LIVE
+                SQUAD UP WITH HARI HQ
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-300 sm:text-base">
                 Join live voice lobbies for BGMI &amp; co-op challenges, get instant notifications before streams go live, and connect directly with the community.
@@ -97,8 +91,8 @@ export const CommunitySection: React.FC = () => {
           </div>
         </div>
 
-        {/* All Social Hubs */}
-        <div className="gsap-stagger-group mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {/* All Social Hubs (YouTube, Discord, X, Kick) */}
+        <div className="gsap-stagger-group mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {siteConfig.socials.map((social) => {
             const Icon = iconByPlatform[social.id];
             return (
@@ -114,13 +108,7 @@ export const CommunitySection: React.FC = () => {
                     <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white transition-colors group-hover:border-purple-400/40 group-hover:text-cyan-300">
                       <Icon className="h-5 w-5" />
                     </div>
-                    {social.isPlaceholder ? (
-                      <span className="font-mono-hud rounded-full border border-amber-400/30 bg-amber-400/10 px-2.5 py-0.5 text-[10px] text-amber-200">
-                        Editable URL
-                      </span>
-                    ) : (
-                      <ArrowUpRight className="h-5 w-5 text-slate-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
-                    )}
+                    <ArrowUpRight className="h-5 w-5 text-slate-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
                   </div>
 
                   <h3 className="font-display mt-5 text-lg font-bold text-white">

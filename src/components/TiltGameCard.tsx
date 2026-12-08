@@ -68,7 +68,7 @@ export const TiltGameCard: React.FC<TiltGameCardProps> = ({ game, onPlayVideo })
       <div className="relative aspect-video w-full overflow-hidden bg-[#06060b]">
         <img
           src={game.artwork}
-          alt={`${game.title} gameplay featured on TN29LIVE`}
+          alt={`${game.title} gameplay featured on HARI HQ`}
           loading="lazy"
           className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
         />

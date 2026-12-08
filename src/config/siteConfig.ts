@@ -11,16 +11,13 @@ import subwaySurfersArt from '../assets/games/subway-surfers.jpg';
 import type {
   FeaturedGame,
   GameCategory,
+  PlaylistItem,
   SocialLinkItem,
   StreamScheduleSlot,
   VideoCategory,
   VideoItem,
 } from '../types/content';
 
-/**
- * Helper to generate a YouTube thumbnail URL from a video ID.
- * Falls back gracefully in UI components if maxresdefault is unavailable.
- */
 export const getYoutubeThumbnail = (
   videoId: string,
   quality: 'maxresdefault' | 'hqdefault' | 'sddefault' = 'maxresdefault',
@@ -34,21 +31,38 @@ export const getYoutubeEmbedUrl = (videoId: string, autoplay = true): string =>
     autoplay ? '&autoplay=1' : ''
   }`;
 
+export const getYoutubeChannelLiveEmbedUrl = (
+  channelId: string,
+  autoplay = false,
+): string =>
+  `https://www.youtube.com/embed/live_stream?channel=${channelId}&rel=0&modestbranding=1${
+    autoplay ? '&autoplay=1' : ''
+  }`;
+
+export const getYoutubePlaylistEmbedUrl = (
+  playlistId: string,
+  autoplay = true,
+): string =>
+  `https://www.youtube-nocookie.com/embed/videoseries?list=${playlistId}&rel=0&modestbranding=1${
+    autoplay ? '&autoplay=1' : ''
+  }`;
+
 /**
- * Central configuration for the entire TN29LIVE website.
- * Update channel metadata, YouTube video IDs, featured games, social links,
- * and contact settings here without modifying UI components.
+ * Central configuration for the HARI HQ (@ItsHariHQ) website.
+ * Channel ID: UCeepKuvzaMMNQkAJratiIvA
  */
 export const siteConfig = {
   brand: {
-    name: 'TN29LIVE',
-    displayName: 'TN29 Live',
-    handle: '@TN29Live',
+    name: 'HARI HQ',
+    displayName: 'H A R I  H Q',
+    handle: '@ItsHariHQ',
     channelId: 'UCeepKuvzaMMNQkAJratiIvA',
-    tagline: 'PLAY. STREAM. CONQUER.',
-    heroSupport: 'Experience gaming beyond the ordinary.',
-    youtubeUrl: 'https://www.youtube.com/@TN29Live',
-    subscribeUrl: 'https://www.youtube.com/@TN29Live?sub_confirmation=1',
+    tagline: 'CREATE. PLAY. EXPLORE.',
+    heroSupport:
+      'Welcome to my world of gaming, entertainment and creativity!',
+    youtubeUrl: 'https://www.youtube.com/@ItsHariHQ',
+    subscribeUrl: 'https://www.youtube.com/@ItsHariHQ?sub_confirmation=1',
+    livePageUrl: 'https://www.youtube.com/channel/UCeepKuvzaMMNQkAJratiIvA/live',
     avatarImage: creatorAvatar,
     bannerImage: channelBanner,
     joinedDate: 'Jan 10, 2025',
@@ -58,43 +72,43 @@ export const siteConfig = {
       'BGMI',
       'GTA V',
       'PUBG PC',
-      'Co-op Story',
+      'Co-op Games',
       'Horror Streams',
       'AI Stream Tech',
     ],
   },
 
   about: {
-    eyebrow: '01 // CHANNEL IDENTITY',
+    eyebrow: '01 // WELCOME TO HARI HQ',
     heading: 'MORE THAN JUST GAMING.',
     description:
-      'TN29LIVE is a gaming-focused content channel bringing exciting gameplay, adventures, challenges and entertaining gaming experiences to the community.',
+      'Explore exciting gameplay, epic moments, BGMI, GTA V, co-op games and much more — crafted to entertain, challenge, and connect the gaming community.',
     creatorIntroduction:
-      'Broadcasting from India in Tamil and English, TN29LIVE blends high-tempo multiplayer battles, gripping story-driven co-op runs, nerve-testing horror gauntlets, and custom local AI stream technology like Ollama + Gemma 12B into an interactive live arena.',
+      'Broadcasting from India in Tamil and English on @ItsHariHQ, HARI HQ combines competitive squad gameplay, full co-op story campaigns, survival horror challenges, and local AI broadcast engineering with Ollama & Gemma 12B.',
     pillars: [
       {
         code: '01',
-        title: 'High-Stakes Action',
+        title: 'Gaming Videos & Live',
         detail:
-          'Competitive BGMI drops, PUBG PC tactical clutch plays, and chaotic Los Santos GTA V mayhem.',
+          'High-energy BGMI drops, PUBG PC tactical comebacks, and wild GTA V Los Santos sessions.',
       },
       {
         code: '02',
-        title: 'Story & Co-op Journeys',
+        title: 'Co-op & Story Adventures',
         detail:
-          'Full narrative playthroughs with friends across It Takes Two, A Way Out, and Green Hell survival.',
+          'Full multi-part campaign runs across It Takes Two, A Way Out, and Green Hell survival.',
       },
       {
         code: '03',
-        title: 'AI-Powered Broadcasts',
+        title: 'Fun & Stream Tech',
         detail:
-          'Next-gen stream automation combining Streamer.bot and local Gemma/Ollama AI chat assistants.',
+          'Interactive community challenges powered by Streamer.bot and local Gemma/Ollama AI assistants.',
       },
     ],
   },
 
   /**
-   * Verified channel baseline from @TN29Live (snapshot: Dec 8, 2026).
+   * Verified channel baseline from @ItsHariHQ (Dec 8, 2026).
    * Automatically replaced with live numbers when VITE_YOUTUBE_API_KEY is configured.
    */
   statsBaseline: {
@@ -105,21 +119,16 @@ export const siteConfig = {
     snapshotDate: 'Dec 8, 2026',
   },
 
-  /**
-   * Live stream section configuration.
-   * NOTE: Live indicator NEVER shows unless YouTube Data API v3 confirms an active live broadcast.
-   */
   liveStream: {
-    eyebrow: '04 // LIVE BROADCAST ARENA',
+    eyebrow: '05 // LIVE BROADCAST ARENA',
     heading: 'THE GAME IS ON.',
     defaultIsLive: false,
     featuredVodId: '7pOPahirf08',
-    featuredVodTitle: 'BGMI Live — Squad Tactical Drop & Ranked Push | TN29LIVE',
+    featuredVodTitle: 'BGMI Live — Squad Tactical Drop & Ranked Push',
     upcomingStream: {
-      title: 'Next Live Session: Squad Drop & Co-op Story Continuation',
+      title: 'Next Live Session: Squad Drop & Co-op Series',
       game: 'BGMI / It Takes Two / GTA V',
       timingNote: 'Live announcements drop first on Discord & YouTube Notifications',
-      isPlaceholder: true,
     },
     schedule: [
       {
@@ -156,7 +165,7 @@ export const siteConfig = {
       },
     ] as StreamScheduleSlot[],
     scheduleDisclaimer:
-      'Editable stream schedule template in src/config/siteConfig.ts — turn on YouTube bell notifications for exact go-live alerts.',
+      'Channel live player streams directly from channel ID UCeepKuvzaMMNQkAJratiIvA whenever @ItsHariHQ goes live.',
   },
 
   gameCategories: [
@@ -288,11 +297,29 @@ export const siteConfig = {
     'Stream Tech & AI',
   ] as VideoCategory[],
 
-  /**
-   * Easily update or reorder videos by editing YouTube video IDs below.
-   * When VITE_YOUTUBE_API_KEY is configured, the latest channel uploads automatically sync on top.
-   */
   videos: [
+    {
+      id: 'vid-subway-live',
+      videoId: 'cR4D2YhO5TI',
+      title: 'SUBWAY SURFERS LIVE || High Score Challenge | HARI HQ',
+      publishedAt: '2026-12-08',
+      displayDate: 'Dec 8, 2026',
+      duration: 'LIVE / STREAM',
+      category: 'BGMI',
+      viewCount: '216 views',
+      description: 'Interactive high-score challenge stream on @ItsHariHQ.',
+    },
+    {
+      id: 'vid-subway',
+      videoId: 'bwdkop3ZbHA',
+      title: 'Subway Surfers 7-Hour Endurance Run | HARI HQ',
+      publishedAt: '2026-12-08',
+      displayDate: 'Dec 8, 2026',
+      duration: '7:19:03',
+      category: 'BGMI',
+      viewCount: '455 views',
+      description: 'High-speed endless runner endurance challenge stream.',
+    },
     {
       id: 'vid-bgmi-1',
       videoId: '7pOPahirf08',
@@ -307,7 +334,7 @@ export const siteConfig = {
     {
       id: 'vid-itt-1',
       videoId: 'XyLieoTdxNE',
-      title: 'IT TAKES TWO LIVE PART-1 | Tamil Gaming | TN29LIVE',
+      title: 'IT TAKES TWO LIVE PART-1 | Tamil Gaming | HARI HQ',
       publishedAt: '2026-12-02',
       displayDate: 'Dec 2, 2026',
       duration: '3:24:15',
@@ -351,7 +378,7 @@ export const siteConfig = {
     {
       id: 'vid-pubg-comeback',
       videoId: 'grJ_iNeY6a8',
-      title: 'THE COMEBACK! PUBG PC LIVE | TN29LIVE',
+      title: 'THE COMEBACK! PUBG PC LIVE | HARI HQ',
       publishedAt: '2026-11-24',
       displayDate: 'Nov 24, 2026',
       duration: '6:34:46',
@@ -362,7 +389,7 @@ export const siteConfig = {
     {
       id: 'vid-gtav-1',
       videoId: 'MVcurwOUA_I',
-      title: 'GTA V BEFORE GTA 6! Los Santos Chaos Begins | TN29Live',
+      title: 'GTA V BEFORE GTA 6! Los Santos Chaos Begins',
       publishedAt: '2026-11-18',
       displayDate: 'Nov 18, 2026',
       duration: '7:12:52',
@@ -373,7 +400,7 @@ export const siteConfig = {
     {
       id: 'vid-pubg-aot',
       videoId: 'dIJGeHM2FHA',
-      title: 'PUBG PC × Attack on Titan COLLAB | New Skins & Titans | TN29LIVE',
+      title: 'PUBG PC × Attack on Titan COLLAB | New Skins & Titans',
       publishedAt: '2026-10-08',
       displayDate: 'Oct 2026',
       duration: '4:44:25',
@@ -395,7 +422,7 @@ export const siteConfig = {
     {
       id: 'vid-greenhell',
       videoId: 'WPQKbgE6PS4',
-      title: 'GREEN HELL Gameplay Tamil | Jungle Survival Begins! | TN29LIVE',
+      title: 'GREEN HELL Gameplay Tamil | Jungle Survival Begins!',
       publishedAt: '2026-09-28',
       displayDate: 'Sep 2026',
       duration: '2:07:56',
@@ -414,33 +441,72 @@ export const siteConfig = {
       viewCount: '239 views',
       description: 'Building a real-time local AI assistant powered by Ollama and Streamer.bot.',
     },
-    {
-      id: 'vid-subway',
-      videoId: 'bwdkop3ZbHA',
-      title: 'TN29LIVE #subwaysurfers — 7-Hour Endurance Run',
-      publishedAt: '2026-12-08',
-      displayDate: 'Dec 8, 2026',
-      duration: '7:19:03',
-      category: 'BGMI',
-      viewCount: '454 views',
-      description: 'High-speed endless runner endurance challenge stream.',
-    },
   ] as VideoItem[],
 
+  /**
+   * Real YouTube playlists from https://www.youtube.com/@ItsHariHQ/playlists
+   */
+  playlists: [
+    {
+      id: 'pl-it-takes-two',
+      playlistId: 'PLbxH1Av0Otz0',
+      title: 'IT TAKES TWO',
+      subtitle: 'Co-op Story Campaign Series',
+      description:
+        'Full Tamil split-screen co-op playthrough of It Takes Two — packed with teamwork puzzles, boss battles, and non-stop laughs.',
+      artwork: itTakesTwoArt,
+      episodeCountLabel: 'Series • Live Co-op',
+      leadVideoId: 'XyLieoTdxNE',
+      playlistUrl: 'https://www.youtube.com/watch?v=XyLieoTdxNE&list=PLbxH1Av0Otz0',
+      episodes: [
+        {
+          videoId: 'XyLieoTdxNE',
+          title: 'IT TAKES TWO LIVE PART-1 | Tamil Gaming',
+          duration: '3:24:15',
+        },
+      ],
+    },
+    {
+      id: 'pl-a-way-out',
+      playlistId: 'PLB3a1QzVGoGQ',
+      title: 'A WAY OUT',
+      subtitle: 'Co-op Prison Escape Saga',
+      description:
+        'Complete co-op prison break series following Leo and Vincent from lockup escape to high-stakes fugitive action in Tamil gameplay.',
+      artwork: aWayOutArt,
+      episodeCountLabel: '2 Full Parts • 6h 35m',
+      leadVideoId: '2MXZR4F3nVg',
+      playlistUrl: 'https://www.youtube.com/watch?v=2MXZR4F3nVg&list=PLB3a1QzVGoGQ',
+      episodes: [
+        {
+          videoId: 'CnYECGfKEKg',
+          title: 'A WAY OUT LIVE Part-1 | Prison Escape Begins',
+          duration: '2:58:43',
+        },
+        {
+          videoId: '2MXZR4F3nVg',
+          title: 'A WAY OUT LIVE Part-2 | Prison Breakout Continues',
+          duration: '3:37:13',
+        },
+      ],
+    },
+  ] as PlaylistItem[],
+
   community: {
-    eyebrow: '06 // JOIN THE SQUAD',
-    heading: 'JOIN THE TN29LIVE COMMUNITY.',
+    eyebrow: '07 // JOIN THE HARI COMMUNITY',
+    heading: 'JOIN THE HARI HQ COMMUNITY.',
     description:
-      'Connect beyond the livestream. Hang out with fellow PC & mobile gamers on Discord, catch live drops on YouTube, Kick, and Twitch, and never miss an upcoming co-op or tournament stream.',
+      "Subscribe and let's make every moment legendary! Join the squad on Discord, follow updates on X, and catch live streams on YouTube and Kick.",
   },
 
   socials: [
     {
       id: 'youtube',
       label: 'YouTube',
-      handle: '@TN29Live',
-      url: 'https://www.youtube.com/@TN29Live',
-      description: 'Subscribe for BGMI, GTA V, PUBG PC, co-op story runs, and live broadcasts.',
+      handle: '@ItsHariHQ',
+      url: 'https://www.youtube.com/@ItsHariHQ',
+      description:
+        'Subscribe for BGMI, GTA V, co-op story campaigns, playlists, and livestreams.',
       cta: 'Subscribe Now',
     },
     {
@@ -448,68 +514,38 @@ export const siteConfig = {
       label: 'Discord',
       handle: 'discord.gg/TafYG9EnCR',
       url: 'https://discord.gg/TafYG9EnCR',
-      description: 'Join squad matchmaking, stream pings, game nights, and community voice lobbies.',
+      description:
+        'Join squad matchmaking, stream pings, game nights, and community voice lobbies.',
       cta: 'Join Discord',
-    },
-    {
-      id: 'instagram',
-      label: 'Instagram',
-      handle: '@tn29live',
-      url: 'https://www.instagram.com/tn29live',
-      description: 'Short-form highlights, stream clips, and creator updates (editable placeholder URL).',
-      cta: 'Follow Profile',
-      isPlaceholder: true,
     },
     {
       id: 'x',
       label: 'X (Twitter)',
-      handle: '@TN29LIVE',
-      url: 'https://x.com/TN29LIVE',
-      description: 'Real-time stream alerts, schedule drops, and gaming commentary.',
+      handle: '@itsHariHQ',
+      url: 'https://x.com/itsHariHQ',
+      description:
+        'Real-time stream alerts, schedule drops, and gaming updates.',
       cta: 'Follow on X',
     },
     {
       id: 'kick',
       label: 'Kick',
-      handle: 'kick.com/tn29live',
-      url: 'https://kick.com/tn29live',
-      description: 'Alternative live stream feed for extended marathon sessions.',
+      handle: 'kick.com/HariHQ',
+      url: 'https://kick.com/HariHQ',
+      description:
+        'Extended marathon streams and live gameplay broadcasts.',
       cta: 'Watch on Kick',
     },
-    {
-      id: 'twitch',
-      label: 'Twitch',
-      handle: 'twitch.tv/tn29live',
-      url: 'https://www.twitch.tv/tn29live',
-      description: 'Multi-stream gaming broadcasts and interactive live sessions.',
-      cta: 'Follow Twitch',
-    },
   ] as SocialLinkItem[],
-
-  contact: {
-    eyebrow: '07 // PARTNERSHIPS & COLLABS',
-    heading: 'LET’S BUILD SOMETHING EPIC.',
-    description:
-      'Open for gaming brand sponsorships, creator collaborations, custom hardware/software showcases, and esports event partnerships.',
-    /** Replace with your official business inbox in src/config/siteConfig.ts */
-    businessEmail: 'contact@tn29live.gg',
-    isPlaceholderEmail: true,
-    inquiryTypes: [
-      'Business & Sponsorships',
-      'Creator Collaborations',
-      'Gaming Partnerships',
-      'Esports & Events',
-    ],
-  },
 
   navigation: [
     { label: 'Home', href: '#home' },
     { label: 'About', href: '#about' },
     { label: 'Games', href: '#games' },
     { label: 'Videos', href: '#videos' },
+    { label: 'Playlists', href: '#playlists' },
     { label: 'Live', href: '#live' },
     { label: 'Stats', href: '#stats' },
     { label: 'Community', href: '#community' },
-    { label: 'Contact', href: '#contact' },
   ],
 } as const;

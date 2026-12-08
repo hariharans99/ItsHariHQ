@@ -61,7 +61,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       ref={heroRef}
       className="relative flex min-h-screen items-center overflow-hidden pt-24 pb-16"
     >
-      {/* Parallax subtle atmospheric backdrop using TN29Live banner energy */}
+      {/* Parallax subtle atmospheric backdrop using HARI HQ banner */}
       <div
         ref={bgParallaxRef}
         aria-hidden="true"
@@ -112,7 +112,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 </span>
                 {liveStatus.isLive
                   ? 'LIVE ON YOUTUBE NOW'
-                  : 'STREAM ARENA // CHECK LIVE SCHEDULE'}
+                  : 'LIVE STREAM // @ItsHariHQ'}
               </a>
 
               <span className="font-mono-hud inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs tracking-wider text-slate-300">
@@ -194,7 +194,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border-2 border-purple-400/60 shadow-[0_0_24px_rgba(168,85,247,0.45)]">
                   <img
                     src={siteConfig.brand.avatarImage}
-                    alt="TN29LIVE Creator Portrait"
+                    alt="HARI HQ Creator Portrait"
                     className="h-full w-full object-cover"
                   />
                 </div>
@@ -246,7 +246,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       {/* Animated Scroll-Down Indicator */}
       <motion.a
         href="#about"
-        aria-label="Scroll down to About TN29LIVE"
+        aria-label="Scroll down to About HARI HQ"
         animate={reducedMotion ? undefined : { y: [0, 8, 0] }}
         transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
         className="absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-2 text-slate-400 hover:text-white transition-colors"

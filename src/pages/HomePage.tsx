@@ -13,23 +13,21 @@ import { useYouTubeData } from '../hooks/useYouTubeData';
 import { AboutSection } from '../sections/AboutSection';
 import { ChannelStatsSection } from '../sections/ChannelStatsSection';
 import { CommunitySection } from '../sections/CommunitySection';
-import { ContactSection } from '../sections/ContactSection';
 import { FeaturedGamesSection } from '../sections/FeaturedGamesSection';
 import { FooterSection } from '../sections/FooterSection';
 import { HeroSection } from '../sections/HeroSection';
 import { LatestVideosSection } from '../sections/LatestVideosSection';
 import { LiveStreamSection } from '../sections/LiveStreamSection';
+import { PlaylistsSection } from '../sections/PlaylistsSection';
+import type { TheaterMedia } from '../types/content';
 
 export const HomePage: React.FC = () => {
   const rootRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
-  const { stats, liveStatus, videos, isApiConfigured } = useYouTubeData();
+  const { stats, liveStatus, videos, playlists, isApiConfigured } = useYouTubeData();
 
   const [introFinished, setIntroFinished] = useState(false);
-  const [activeVideo, setActiveVideo] = useState<{
-    videoId: string;
-    title: string;
-  } | null>(null);
+  const [activeMedia, setActiveMedia] = useState<TheaterMedia | null>(null);
   const [privacyOpen, setPrivacyOpen] = useState(false);
 
   const handleIntroComplete = useCallback(() => {
@@ -37,10 +35,13 @@ export const HomePage: React.FC = () => {
   }, []);
 
   const handlePlayVideo = useCallback((videoId: string, title: string) => {
-    setActiveVideo({ videoId, title });
+    setActiveMedia({ videoId, title });
   }, []);
 
-  // Smooth scrolling via Lenis synced with GSAP ScrollTrigger
+  const handlePlayMedia = useCallback((media: TheaterMedia) => {
+    setActiveMedia(media);
+  }, []);
+
   useEffect(() => {
     if (reducedMotion) return;
 
@@ -58,7 +59,6 @@ export const HomePage: React.FC = () => {
     gsap.ticker.add(rafCallback);
     gsap.ticker.lagSmoothing(0);
 
-    // Smooth anchor navigation
     const handleAnchorClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
       const anchor = target?.closest('a[href^="#"]') as HTMLAnchorElement | null;
@@ -80,7 +80,6 @@ export const HomePage: React.FC = () => {
     };
   }, [reducedMotion]);
 
-  // Global GSAP scroll-triggered reveals across sections
   useEffect(() => {
     if (reducedMotion || !rootRef.current) return;
 
@@ -146,20 +145,23 @@ export const HomePage: React.FC = () => {
           isApiConfigured={isApiConfigured}
           onPlayVideo={handlePlayVideo}
         />
+        <PlaylistsSection
+          playlists={playlists}
+          onPlayMedia={handlePlayMedia}
+        />
         <LiveStreamSection
           liveStatus={liveStatus}
           isApiConfigured={isApiConfigured}
         />
         <ChannelStatsSection stats={stats} />
         <CommunitySection />
-        <ContactSection />
       </main>
 
       <FooterSection onOpenPrivacy={() => setPrivacyOpen(true)} />
 
       <VideoPlayerModal
-        video={activeVideo}
-        onClose={() => setActiveVideo(null)}
+        media={activeMedia}
+        onClose={() => setActiveMedia(null)}
       />
 
       <PrivacyModal

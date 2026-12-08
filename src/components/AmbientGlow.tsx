@@ -47,7 +47,7 @@ export const AmbientGlow: React.FC = () => {
           background: `radial-gradient(640px circle at ${pos.x}% ${pos.y}%, rgba(168, 85, 247, 0.11), rgba(59, 130, 246, 0.06) 35%, transparent 70%)`,
         }}
       />
-      {/* Static atmospheric flanks mirroring TN29Live banner */}
+      {/* Static atmospheric flanks */}
       <div className="absolute -left-40 top-1/4 h-[520px] w-[520px] rounded-full bg-blue-600/10 blur-[140px]" />
       <div className="absolute -right-40 top-1/2 h-[540px] w-[540px] rounded-full bg-purple-600/12 blur-[150px]" />
     </div>

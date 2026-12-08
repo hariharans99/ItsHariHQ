@@ -40,7 +40,7 @@ export const LatestVideosSection: React.FC<LatestVideosSectionProps> = ({
           <SectionHeader
             eyebrow="03 // VIDEO ARCHIVE"
             title="LATEST YOUTUBE DROPS."
-            description="Watch recent TN29LIVE streams, co-op episodes, battlegrounds highlights, and local AI stream engineering directly in theater mode or on YouTube."
+            description="Watch recent @ItsHariHQ streams, co-op episodes, battlegrounds highlights, and local AI stream engineering directly in theater mode or on YouTube."
           />
 
           <div className="flex flex-wrap items-center gap-3">

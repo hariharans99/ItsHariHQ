@@ -48,7 +48,7 @@ export const Navbar: React.FC<NavbarProps> = ({ liveStatus }) => {
       >
         <a
           href="#home"
-          aria-label="TN29LIVE Home"
+          aria-label="HARI HQ Home"
           className="focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 rounded-lg"
         >
           <BrandLogo size="sm" animated />

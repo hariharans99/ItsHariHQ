@@ -1,5 +1,11 @@
 import { siteConfig } from '../config/siteConfig';
-import type { ChannelStats, LiveStatusData, VideoCategory, VideoItem } from '../types/content';
+import type {
+  ChannelStats,
+  LiveStatusData,
+  PlaylistItem,
+  VideoCategory,
+  VideoItem,
+} from '../types/content';
 
 const YT_API_BASE = 'https://www.googleapis.com/youtube/v3';
 
@@ -74,10 +80,6 @@ export async function fetchYouTubeChannelStats(
   };
 }
 
-/**
- * Queries YouTube Data API v3 ONLY when an API key is provided.
- * Never returns a fake live status when unconfigured or offline.
- */
 export async function fetchGenuineLiveStatus(
   signal?: AbortSignal,
 ): Promise<LiveStatusData> {
@@ -118,7 +120,7 @@ export async function fetchGenuineLiveStatus(
   return {
     isLive: true,
     liveVideoId,
-    liveTitle: liveItem?.snippet?.title ?? 'TN29LIVE Stream',
+    liveTitle: liveItem?.snippet?.title ?? 'HARI HQ Live Stream',
     source: 'youtube-api',
   };
 }
@@ -156,7 +158,7 @@ export async function fetchLatestYouTubeVideos(
   }) => {
     const snippet = item.snippet ?? {};
     const videoId = snippet.resourceId?.videoId ?? '';
-    const title = snippet.title ?? 'TN29LIVE Upload';
+    const title = snippet.title ?? 'HARI HQ Upload';
     const publishedAt = snippet.publishedAt ?? '';
 
     return {
@@ -169,6 +171,60 @@ export async function fetchLatestYouTubeVideos(
       category: inferVideoCategory(title),
       thumbnailUrl: snippet.thumbnails?.maxres?.url || snippet.thumbnails?.high?.url,
       description: snippet.description?.slice(0, 140),
+    };
+  });
+}
+
+export async function fetchYouTubePlaylists(
+  signal?: AbortSignal,
+): Promise<PlaylistItem[]> {
+  if (!isYouTubeApiConfigured()) {
+    return [...siteConfig.playlists];
+  }
+
+  const key = getApiKey();
+  const url = `${YT_API_BASE}/playlists?part=snippet,contentDetails&channelId=${siteConfig.brand.channelId}&maxResults=12&key=${encodeURIComponent(key)}`;
+  const res = await fetch(url, { signal });
+  if (!res.ok) {
+    return [...siteConfig.playlists];
+  }
+
+  const data = await res.json();
+  const items = Array.isArray(data?.items) ? data.items : [];
+  if (items.length === 0) {
+    return [...siteConfig.playlists];
+  }
+
+  return items.map((item: {
+    id: string;
+    snippet?: {
+      title?: string;
+      description?: string;
+      thumbnails?: { maxres?: { url?: string }; high?: { url?: string } };
+    };
+    contentDetails?: { itemCount?: number };
+  }) => {
+    const existing = siteConfig.playlists.find((p) => p.playlistId === item.id);
+    const count = item.contentDetails?.itemCount ?? existing?.episodes.length ?? 0;
+
+    return {
+      id: item.id,
+      playlistId: item.id,
+      title: item.snippet?.title ?? existing?.title ?? 'Playlist',
+      subtitle: existing?.subtitle ?? 'YouTube Series',
+      description:
+        item.snippet?.description?.trim() ||
+        existing?.description ||
+        'Watch the complete series on HARI HQ.',
+      artwork:
+        existing?.artwork ||
+        item.snippet?.thumbnails?.maxres?.url ||
+        item.snippet?.thumbnails?.high?.url ||
+        '',
+      episodeCountLabel: `${count} Episode${count === 1 ? '' : 's'}`,
+      leadVideoId: existing?.leadVideoId ?? '',
+      playlistUrl: `https://www.youtube.com/playlist?list=${item.id}`,
+      episodes: existing?.episodes ?? [],
     };
   });
 }

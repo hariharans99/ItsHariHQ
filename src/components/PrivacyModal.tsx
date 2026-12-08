@@ -53,7 +53,7 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ open, onClose }) => 
                     Privacy Policy
                   </h3>
                   <p className="font-mono-hud text-xs text-slate-400">
-                    {siteConfig.brand.name} • Updated Dec 2026
+                    {siteConfig.brand.name} ({siteConfig.brand.handle}) • Updated Dec 2026
                   </p>
                 </div>
               </div>
@@ -69,30 +69,22 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ open, onClose }) => 
 
             <div className="space-y-4 text-sm leading-relaxed text-slate-300">
               <p>
-                This official {siteConfig.brand.name} showcase website respects visitor privacy. We do not run invasive ad trackers or sell personal browsing data.
+                This official {siteConfig.brand.name} ({siteConfig.brand.handle}) website respects visitor privacy and does not run third-party advertising trackers or sell personal browsing data.
               </p>
               <div>
                 <h4 className="font-heading text-base font-bold text-white">
-                  1. Embedded YouTube Media
+                  1. Embedded YouTube Media &amp; Live Feeds
                 </h4>
                 <p className="mt-1">
-                  Video previews and live players use YouTube privacy-enhanced embeds (<code className="text-purple-300">youtube-nocookie.com</code>). Playing an embedded video connects to Google/YouTube servers according to YouTube&apos;s Privacy Policy.
+                  Video previews, playlists, and the live broadcast player connect to YouTube embeds (<code className="text-purple-300">youtube-nocookie.com</code> and <code className="text-purple-300">youtube.com</code>). Playing an embedded video or live feed interacts with Google/YouTube servers under YouTube&apos;s Privacy Policy.
                 </p>
               </div>
               <div>
                 <h4 className="font-heading text-base font-bold text-white">
-                  2. Business &amp; Collaboration Inquiries
+                  2. External Community Platforms
                 </h4>
                 <p className="mt-1">
-                  Details submitted through the contact section are used solely to respond to sponsorship, creator collaboration, or gaming partnership inquiries.
-                </p>
-              </div>
-              <div>
-                <h4 className="font-heading text-base font-bold text-white">
-                  3. External Community Platforms
-                </h4>
-                <p className="mt-1">
-                  Links to YouTube, Discord, X, Kick, Twitch, and Instagram open external platforms governed by their respective terms and privacy notices.
+                  Links to YouTube, Discord, X, and Kick open external platforms governed by their respective terms and privacy policies.
                 </p>
               </div>
             </div>

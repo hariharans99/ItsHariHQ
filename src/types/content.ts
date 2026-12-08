@@ -43,6 +43,25 @@ export interface VideoItem {
   description?: string;
 }
 
+export interface PlaylistEpisode {
+  videoId: string;
+  title: string;
+  duration: string;
+}
+
+export interface PlaylistItem {
+  id: string;
+  playlistId: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  artwork: string;
+  episodeCountLabel: string;
+  leadVideoId: string;
+  playlistUrl: string;
+  episodes: PlaylistEpisode[];
+}
+
 export interface StreamScheduleSlot {
   id: string;
   day: string;
@@ -53,13 +72,12 @@ export interface StreamScheduleSlot {
 }
 
 export interface SocialLinkItem {
-  id: 'youtube' | 'discord' | 'instagram' | 'x' | 'kick' | 'twitch';
+  id: 'youtube' | 'discord' | 'x' | 'kick';
   label: string;
   handle: string;
   url: string;
   description: string;
   cta: string;
-  isPlaceholder?: boolean;
 }
 
 export interface ChannelStats {
@@ -78,10 +96,8 @@ export interface LiveStatusData {
   source: 'youtube-api' | 'standby';
 }
 
-export interface ContactInquiryPayload {
-  name: string;
-  email: string;
-  organization: string;
-  inquiryType: string;
-  message: string;
+export interface TheaterMedia {
+  title: string;
+  videoId?: string;
+  playlistId?: string;
 }

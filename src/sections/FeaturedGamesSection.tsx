@@ -34,7 +34,7 @@ export const FeaturedGamesSection: React.FC<FeaturedGamesSectionProps> = ({
           <SectionHeader
             eyebrow="02 // FEATURED GAMES"
             title="WORLDS WE CONQUER."
-            description="Explore the core lineup of multiplayer shooters, co-op story campaigns, survival horror challenges, and high-score streams featured on TN29LIVE."
+            description="Explore the core lineup of multiplayer shooters, co-op story campaigns, survival horror challenges, and high-score streams featured on HARI HQ."
           />
 
           <p className="font-mono-hud text-xs tracking-wider text-slate-400 uppercase">

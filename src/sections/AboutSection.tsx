@@ -26,7 +26,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ stats }) => {
                 <div className="relative aspect-square overflow-hidden rounded-2xl bg-[#070811]">
                   <img
                     src={siteConfig.brand.avatarImage}
-                    alt="TN29LIVE Gaming Creator Portrait"
+                    alt="HARI HQ Gaming Creator Portrait"
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
                   />
@@ -148,7 +148,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ stats }) => {
                 rel="noopener noreferrer"
                 className="font-heading text-xs font-bold tracking-wider text-blue-400 uppercase hover:text-white"
               >
-                Visit @TN29Live →
+                Visit @ItsHariHQ →
               </a>
             </div>
           </div>
