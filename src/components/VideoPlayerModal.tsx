@@ -59,7 +59,7 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-[80] flex items-center justify-center bg-black/85 p-4 backdrop-blur-md sm:p-6"
+          className="fixed inset-0 z-[80] flex items-center justify-center bg-black/88 p-4 backdrop-blur-md sm:p-6"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.94, y: 12 }}
@@ -67,11 +67,11 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
             exit={{ opacity: 0, scale: 0.94, y: 12 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-5xl overflow-hidden rounded-2xl border border-purple-500/35 bg-[#0a0b14] shadow-[0_0_80px_rgba(168,85,247,0.3)]"
+            className="w-full max-w-5xl overflow-hidden rounded-2xl border border-[#D4AF37]/40 bg-[#08080a] shadow-[0_0_80px_rgba(212,175,55,0.22)]"
           >
-            <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-4">
+            <div className="flex items-center justify-between gap-4 border-b border-[#D4AF37]/20 px-5 py-4">
               <div className="min-w-0">
-                <span className="font-mono-hud text-[10px] tracking-[0.22em] text-cyan-400 uppercase">
+                <span className="font-mono-hud text-[10px] tracking-[0.22em] text-[#D4AF37] uppercase">
                   HARI HQ // {media.playlistId ? 'PLAYLIST PLAYER' : 'THEATER PLAYER'}
                 </span>
                 <h3
@@ -88,7 +88,7 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
                     href={externalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-heading hidden items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-slate-200 uppercase hover:border-blue-400/50 hover:text-white sm:inline-flex"
+                    className="font-heading hidden items-center gap-1.5 rounded-lg border border-[#D4AF37]/30 bg-white/5 px-3 py-1.5 text-xs font-semibold text-zinc-200 uppercase hover:border-[#F7E29C] hover:text-[#F7E29C] sm:inline-flex"
                   >
                     Open YouTube
                     <ExternalLink className="h-3.5 w-3.5" />
@@ -99,7 +99,7 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
                   type="button"
                   onClick={onClose}
                   aria-label="Close video player"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-slate-300 hover:border-purple-400 hover:text-white cursor-pointer"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#D4AF37]/30 bg-white/5 text-zinc-300 hover:border-[#F7E29C] hover:text-[#F7E29C] cursor-pointer"
                 >
                   <X className="h-5 w-5" />
                 </button>

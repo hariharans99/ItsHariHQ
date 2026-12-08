@@ -30,13 +30,6 @@ export const TiltGameCard: React.FC<TiltGameCardProps> = ({ game, onPlayVideo })
     setTilt({ rx: 0, ry: 0, gx: 50, gy: 50 });
   };
 
-  const accentGlow =
-    game.accentColor === 'crimson'
-      ? 'rgba(239, 68, 68, 0.24)'
-      : game.accentColor === 'blue'
-      ? 'rgba(59, 130, 246, 0.25)'
-      : 'rgba(168, 85, 247, 0.28)';
-
   return (
     <article
       ref={cardRef}
@@ -53,43 +46,43 @@ export const TiltGameCard: React.FC<TiltGameCardProps> = ({ game, onPlayVideo })
           ? 'transform 0.12s ease-out, border-color 0.3s ease'
           : 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease',
       }}
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0c0e1a]/90 shadow-2xl hover:border-purple-400/45"
+      className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#D4AF37]/20 bg-[#0b0b0d]/95 shadow-2xl hover:border-[#F7E29C]/55 hover:shadow-[0_20px_50px_-15px_rgba(212,175,55,0.22)]"
     >
-      {/* Mouse-follow spotlight aura */}
+      {/* Warm Champagne-Gold Mouse Spotlight */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-10 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         style={{
-          background: `radial-gradient(380px circle at ${tilt.gx}% ${tilt.gy}%, ${accentGlow}, transparent 70%)`,
+          background: `radial-gradient(380px circle at ${tilt.gx}% ${tilt.gy}%, rgba(212, 175, 55, 0.24), transparent 70%)`,
         }}
       />
 
       {/* Cinematic Artwork */}
-      <div className="relative aspect-video w-full overflow-hidden bg-[#06060b]">
+      <div className="relative aspect-video w-full overflow-hidden bg-[#050505]">
         <img
           src={game.artwork}
           alt={`${game.title} gameplay featured on HARI HQ`}
           loading="lazy"
           className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0c0e1a] via-[#0c0e1a]/25 to-black/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0b0b0d] via-[#0b0b0d]/25 to-black/45" />
 
-        {/* Platform pill covers top-right cleanly */}
+        {/* Platform pill */}
         <div className="absolute top-3 right-3 z-20">
-          <span className="font-mono-hud rounded-md border border-white/15 bg-[#06060b]/85 px-2.5 py-1 text-[10px] font-medium tracking-wider text-cyan-300 uppercase backdrop-blur-md">
+          <span className="font-mono-hud rounded-md border border-[#D4AF37]/35 bg-[#050505]/90 px-2.5 py-1 text-[10px] font-medium tracking-wider text-[#F7E29C] uppercase backdrop-blur-md">
             {game.platform}
           </span>
         </div>
 
-        {/* Center Play Trigger on Hover / Focus */}
+        {/* Center Play Trigger */}
         <button
           type="button"
           onClick={() => onPlayVideo(game.youtubeVideoId, `${game.title} — ${game.subtitle}`)}
           aria-label={`Watch ${game.title} gameplay video`}
-          className="absolute inset-0 z-20 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus:opacity-100"
+          className="absolute inset-0 z-20 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus:opacity-100 cursor-pointer"
         >
-          <span className="flex h-14 w-14 items-center justify-center rounded-full border border-white/30 bg-purple-600/85 text-white shadow-[0_0_30px_rgba(168,85,247,0.75)] backdrop-blur-md transition-transform duration-300 group-hover:scale-105">
-            <Play className="ml-0.5 h-6 w-6 fill-white" />
+          <span className="btn-gold-foil flex h-14 w-14 items-center justify-center rounded-full border border-[#F7E29C]/60 shadow-[0_0_32px_rgba(212,175,55,0.65)] transition-transform duration-300 group-hover:scale-105">
+            <Play className="ml-0.5 h-6 w-6 fill-[#050505]" />
           </span>
         </button>
       </div>
@@ -101,31 +94,31 @@ export const TiltGameCard: React.FC<TiltGameCardProps> = ({ game, onPlayVideo })
             {game.categories.map((cat) => (
               <span
                 key={cat}
-                className="font-mono-hud rounded-full border border-purple-500/25 bg-purple-500/10 px-2.5 py-0.5 text-[10px] tracking-wider text-purple-200 uppercase"
+                className="font-mono-hud rounded-full border border-[#D4AF37]/25 bg-[#D4AF37]/10 px-2.5 py-0.5 text-[10px] tracking-wider text-[#F7E29C] uppercase"
               >
                 {cat.replace(' Games', '')}
               </span>
             ))}
           </div>
 
-          <h3 className="font-display text-xl font-bold tracking-wide text-white group-hover:text-cyan-300 transition-colors">
+          <h3 className="font-display text-xl font-bold tracking-wide text-white group-hover:text-[#F7E29C] transition-colors">
             {game.title}
           </h3>
-          <p className="font-heading mt-0.5 text-xs font-semibold tracking-wider text-blue-400 uppercase">
+          <p className="font-heading mt-0.5 text-xs font-semibold tracking-wider text-[#D4AF37] uppercase">
             {game.subtitle}
           </p>
-          <p className="mt-3 text-sm leading-relaxed text-slate-300">
+          <p className="mt-3 text-sm leading-relaxed text-zinc-300">
             {game.description}
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5 border-t border-white/10 pt-4">
+        <div className="flex flex-wrap items-center gap-2.5 border-t border-[#D4AF37]/15 pt-4">
           <button
             type="button"
             onClick={() => onPlayVideo(game.youtubeVideoId, `${game.title} — ${game.subtitle}`)}
-            className="font-heading inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-blue-600/90 to-purple-600/90 px-4 py-2.5 text-xs font-bold tracking-wider text-white uppercase shadow-[0_0_20px_rgba(59,130,246,0.28)] transition-all hover:brightness-115 cursor-pointer"
+            className="btn-gold-foil font-heading inline-flex flex-1 items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-xs font-bold tracking-wider uppercase cursor-pointer"
           >
-            <Play className="h-3.5 w-3.5 fill-white" />
+            <Play className="h-3.5 w-3.5 fill-[#050505]" />
             Watch Gameplay
           </button>
           <a
@@ -133,7 +126,7 @@ export const TiltGameCard: React.FC<TiltGameCardProps> = ({ game, onPlayVideo })
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Open ${game.title} video on YouTube`}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3.5 py-2.5 text-xs font-semibold text-slate-200 transition-colors hover:border-purple-400/50 hover:bg-white/10 hover:text-white"
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#D4AF37]/30 bg-white/[0.03] px-3.5 py-2.5 text-xs font-semibold text-zinc-200 transition-colors hover:border-[#F7E29C]/65 hover:bg-[#D4AF37]/10 hover:text-[#F7E29C]"
           >
             YouTube
             <ArrowUpRight className="h-3.5 w-3.5" />

@@ -190,7 +190,6 @@ export const siteConfig = {
       youtubeVideoId: '7pOPahirf08',
       gameplayLabel: 'Watch BGMI Gameplay',
       platform: 'Mobile / Emulator',
-      accentColor: 'blue',
       featured: true,
     },
     {
@@ -204,7 +203,6 @@ export const siteConfig = {
       youtubeVideoId: 'MVcurwOUA_I',
       gameplayLabel: 'Watch GTA V Chaos',
       platform: 'PC',
-      accentColor: 'purple',
       featured: true,
     },
     {
@@ -218,7 +216,6 @@ export const siteConfig = {
       youtubeVideoId: 'dIJGeHM2FHA',
       gameplayLabel: 'Watch PUBG PC Stream',
       platform: 'PC',
-      accentColor: 'blue',
     },
     {
       id: 'it-takes-two',
@@ -231,7 +228,6 @@ export const siteConfig = {
       youtubeVideoId: 'XyLieoTdxNE',
       gameplayLabel: 'Watch Part 1 Live',
       platform: 'PC Co-op',
-      accentColor: 'purple',
     },
     {
       id: 'a-way-out',
@@ -244,7 +240,6 @@ export const siteConfig = {
       youtubeVideoId: '2MXZR4F3nVg',
       gameplayLabel: 'Watch Prison Escape',
       platform: 'PC Co-op',
-      accentColor: 'blue',
     },
     {
       id: 'anomaly-company',
@@ -257,7 +252,6 @@ export const siteConfig = {
       youtubeVideoId: '6b8jUWPuJSI',
       gameplayLabel: 'Watch Horror Run',
       platform: 'PC Horror Co-op',
-      accentColor: 'crimson',
     },
     {
       id: 'green-hell',
@@ -270,7 +264,6 @@ export const siteConfig = {
       youtubeVideoId: 'WPQKbgE6PS4',
       gameplayLabel: 'Watch Jungle Survival',
       platform: 'PC Survival',
-      accentColor: 'purple',
     },
     {
       id: 'subway-surfers',
@@ -283,7 +276,6 @@ export const siteConfig = {
       youtubeVideoId: 'bwdkop3ZbHA',
       gameplayLabel: 'Watch High-Score Run',
       platform: 'Mobile / Live',
-      accentColor: 'blue',
     },
   ] as FeaturedGame[],
 

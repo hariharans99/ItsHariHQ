@@ -32,7 +32,7 @@ export const LatestVideosSection: React.FC<LatestVideosSectionProps> = ({
     <section id="videos" className="relative py-24 sm:py-32">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-500/40 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D4AF37]/40 to-transparent"
       />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -44,15 +44,15 @@ export const LatestVideosSection: React.FC<LatestVideosSectionProps> = ({
           />
 
           <div className="flex flex-wrap items-center gap-3">
-            <span className="font-mono-hud inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[11px] text-slate-300">
-              <Film className="h-3.5 w-3.5 text-cyan-400" />
+            <span className="font-mono-hud inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37]/20 bg-white/[0.04] px-3 py-1.5 text-[11px] text-zinc-300">
+              <Film className="h-3.5 w-3.5 text-[#D4AF37]" />
               {isApiConfigured ? 'Live API Sync Active' : 'Config IDs: siteConfig.ts'}
             </span>
             <a
               href={`${siteConfig.brand.youtubeUrl}/streams`}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-heading inline-flex items-center gap-1.5 rounded-xl border border-purple-400/40 bg-purple-500/10 px-4 py-2 text-xs font-bold tracking-wider text-purple-200 uppercase hover:bg-purple-500/20 hover:text-white"
+              className="font-heading inline-flex items-center gap-1.5 rounded-xl border border-[#D4AF37]/40 bg-[#D4AF37]/10 px-4 py-2 text-xs font-bold tracking-wider text-[#F7E29C] uppercase hover:bg-[#D4AF37]/20 hover:text-white"
             >
               All Channel Uploads
               <ArrowUpRight className="h-4 w-4" />
@@ -80,15 +80,15 @@ export const LatestVideosSection: React.FC<LatestVideosSectionProps> = ({
                 }}
                 className={`font-heading relative rounded-xl px-4 py-2 text-xs font-bold tracking-wider uppercase transition-colors cursor-pointer ${
                   active
-                    ? 'text-white'
-                    : 'border border-white/10 bg-white/[0.03] text-slate-300 hover:border-blue-400/40 hover:text-white'
+                    ? 'text-[#050505]'
+                    : 'border border-[#D4AF37]/20 bg-white/[0.03] text-zinc-300 hover:border-[#F7E29C]/55 hover:text-[#F7E29C]'
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="activeVideoFilter"
                     transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                    className="absolute inset-0 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 shadow-[0_0_22px_rgba(59,130,246,0.45)]"
+                    className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#F7E29C] via-[#D4AF37] to-[#A67C1E] shadow-[0_0_22px_rgba(212,175,55,0.4)]"
                   />
                 )}
                 <span className="relative z-10">{cat}</span>
@@ -113,8 +113,8 @@ export const LatestVideosSection: React.FC<LatestVideosSectionProps> = ({
             <p className="font-heading text-lg font-semibold text-white">
               No videos matched this category yet.
             </p>
-            <p className="mt-2 text-sm text-slate-400">
-              Add YouTube video IDs under <code className="text-purple-300">siteConfig.videos</code> to populate this slot.
+            <p className="mt-2 text-sm text-zinc-400">
+              Add YouTube video IDs under <code className="text-[#F7E29C]">siteConfig.videos</code> to populate this slot.
             </p>
           </div>
         )}
@@ -124,7 +124,7 @@ export const LatestVideosSection: React.FC<LatestVideosSectionProps> = ({
             <button
               type="button"
               onClick={() => setShowAll((prev) => !prev)}
-              className="font-heading rounded-xl border border-purple-400/40 bg-white/5 px-6 py-3 text-xs font-bold tracking-[0.18em] text-white uppercase transition-all hover:border-cyan-400/70 hover:bg-purple-600/20 cursor-pointer"
+              className="font-heading rounded-xl border border-[#D4AF37]/40 bg-white/[0.04] px-6 py-3 text-xs font-bold tracking-[0.18em] text-[#F7E29C] uppercase transition-all hover:border-[#F7E29C] hover:bg-[#D4AF37]/15 hover:text-white cursor-pointer"
             >
               {showAll
                 ? 'Show Fewer Videos'

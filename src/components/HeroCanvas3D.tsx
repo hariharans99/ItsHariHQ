@@ -15,7 +15,7 @@ export const HeroCanvas3D: React.FC = () => {
 
     try {
       const scene = new THREE.Scene();
-      scene.fog = new THREE.FogExp2(0x06060b, 0.038);
+      scene.fog = new THREE.FogExp2(0x050505, 0.038);
 
       const width = container.clientWidth || window.innerWidth;
       const height = container.clientHeight || window.innerHeight;
@@ -33,46 +33,44 @@ export const HeroCanvas3D: React.FC = () => {
       renderer.setClearColor(0x000000, 0);
       container.appendChild(renderer.domElement);
 
-      // 1. Cyber Terrain Wireframe Plane
+      // 1. Molten Gold Terrain Wireframe Plane
       const gridGeo = new THREE.PlaneGeometry(54, 42, 48, 36);
       gridGeo.rotateX(-Math.PI / 2);
       const posAttr = gridGeo.attributes.position;
-      const baseHeights = new Float32Array(posAttr.count);
       for (let i = 0; i < posAttr.count; i++) {
         const x = posAttr.getX(i);
         const z = posAttr.getZ(i);
         const wave = Math.sin(x * 0.25) * 0.65 + Math.cos(z * 0.28) * 0.65;
-        baseHeights[i] = wave;
         posAttr.setY(i, wave - 3.6);
       }
       gridGeo.computeVertexNormals();
 
       const gridMat = new THREE.MeshBasicMaterial({
-        color: 0x3b82f6,
+        color: 0xd4af37,
         wireframe: true,
         transparent: true,
-        opacity: 0.16,
+        opacity: 0.14,
       });
       const terrain = new THREE.Mesh(gridGeo, gridMat);
       scene.add(terrain);
 
-      // 2. Floating Geometric Core + Orbital Rings
+      // 2. Floating Burnished Gold Core + Dual Orbital Rings
       const coreGroup = new THREE.Group();
       coreGroup.position.set(5.4, 1.5, -5.2);
 
       const icoGeo = new THREE.IcosahedronGeometry(2.1, 1);
       const icoMat = new THREE.MeshBasicMaterial({
-        color: 0xa855f7,
+        color: 0xd4af37,
         wireframe: true,
         transparent: true,
-        opacity: 0.22,
+        opacity: 0.24,
       });
       const icosahedron = new THREE.Mesh(icoGeo, icoMat);
       coreGroup.add(icosahedron);
 
-      const ringGeo = new THREE.TorusGeometry(3.15, 0.025, 16, 100);
+      const ringGeo = new THREE.TorusGeometry(3.15, 0.024, 16, 100);
       const ringMat = new THREE.MeshBasicMaterial({
-        color: 0x00d4ff,
+        color: 0xf7e29c,
         transparent: true,
         opacity: 0.4,
       });
@@ -83,9 +81,9 @@ export const HeroCanvas3D: React.FC = () => {
       const ringTwo = new THREE.Mesh(
         new THREE.TorusGeometry(3.85, 0.02, 16, 100),
         new THREE.MeshBasicMaterial({
-          color: 0xd946ef,
+          color: 0x9a6e14,
           transparent: true,
-          opacity: 0.28,
+          opacity: 0.34,
         }),
       );
       ringTwo.rotation.y = Math.PI / 3;
@@ -93,21 +91,21 @@ export const HeroCanvas3D: React.FC = () => {
 
       scene.add(coreGroup);
 
-      // 3. Electric Particle Field
+      // 3. Champagne & 24K Gold-Dust Particle Embers
       const particleCount = 460;
       const pGeo = new THREE.BufferGeometry();
       const positions = new Float32Array(particleCount * 3);
       const colors = new Float32Array(particleCount * 3);
-      const blue = new THREE.Color(0x3b82f6);
-      const purple = new THREE.Color(0xa855f7);
-      const cyan = new THREE.Color(0x00d4ff);
+      const champagne = new THREE.Color(0xf7e29c);
+      const gold = new THREE.Color(0xd4af37);
+      const deepGold = new THREE.Color(0xaa7c11);
 
       for (let i = 0; i < particleCount; i++) {
         positions[i * 3] = (Math.random() - 0.5) * 34;
         positions[i * 3 + 1] = (Math.random() - 0.35) * 18;
         positions[i * 3 + 2] = (Math.random() - 0.5) * 26;
 
-        const c = i % 3 === 0 ? cyan : i % 2 === 0 ? purple : blue;
+        const c = i % 3 === 0 ? champagne : i % 2 === 0 ? gold : deepGold;
         colors[i * 3] = c.r;
         colors[i * 3 + 1] = c.g;
         colors[i * 3 + 2] = c.b;
@@ -151,24 +149,23 @@ export const HeroCanvas3D: React.FC = () => {
         const elapsed = clock.getElapsedTime();
 
         if (!reducedMotion) {
-          // Gently animate terrain waves
           for (let i = 0; i < posAttr.count; i++) {
             const x = posAttr.getX(i);
             const z = posAttr.getZ(i);
             const wave =
-              Math.sin(x * 0.25 + elapsed * 0.55) * 0.55 +
-              Math.cos(z * 0.28 + elapsed * 0.45) * 0.55;
+              Math.sin(x * 0.25 + elapsed * 0.5) * 0.55 +
+              Math.cos(z * 0.28 + elapsed * 0.42) * 0.55;
             posAttr.setY(i, wave - 3.6);
           }
           posAttr.needsUpdate = true;
 
-          icosahedron.rotation.y = elapsed * 0.22;
-          icosahedron.rotation.x = elapsed * 0.14;
-          ringOne.rotation.z = elapsed * 0.3;
-          ringTwo.rotation.z = -elapsed * 0.2;
-          particles.rotation.y = elapsed * 0.03;
+          icosahedron.rotation.y = elapsed * 0.2;
+          icosahedron.rotation.x = elapsed * 0.12;
+          ringOne.rotation.z = elapsed * 0.28;
+          ringTwo.rotation.z = -elapsed * 0.18;
+          particles.rotation.y = elapsed * 0.025;
 
-          camera.position.x += (mouseX * 1.15 - camera.position.x) * 0.04;
+          camera.position.x += (mouseX * 1.1 - camera.position.x) * 0.04;
           camera.position.y += (2.8 - mouseY * 0.65 - camera.position.y) * 0.04;
           camera.lookAt(0, 0, -2);
         }
@@ -200,7 +197,6 @@ export const HeroCanvas3D: React.FC = () => {
         }
       };
     } catch {
-      // Fallback gracefully if WebGL context cannot be initialized
       return undefined;
     }
   }, [reducedMotion]);

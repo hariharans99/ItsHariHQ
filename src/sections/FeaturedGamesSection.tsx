@@ -26,7 +26,7 @@ export const FeaturedGamesSection: React.FC<FeaturedGamesSectionProps> = ({
     <section id="games" className="relative py-24 sm:py-32">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-purple-500/40 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D4AF37]/40 to-transparent"
       />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -37,7 +37,7 @@ export const FeaturedGamesSection: React.FC<FeaturedGamesSectionProps> = ({
             description="Explore the core lineup of multiplayer shooters, co-op story campaigns, survival horror challenges, and high-score streams featured on HARI HQ."
           />
 
-          <p className="font-mono-hud text-xs tracking-wider text-slate-400 uppercase">
+          <p className="font-mono-hud text-xs tracking-wider text-zinc-400 uppercase">
             Showing {filteredGames.length} / {siteConfig.featuredGames.length} Titles
           </p>
         </div>
@@ -59,15 +59,15 @@ export const FeaturedGamesSection: React.FC<FeaturedGamesSectionProps> = ({
                 onClick={() => setSelectedCategory(category)}
                 className={`font-heading relative rounded-xl px-4 py-2.5 text-xs font-bold tracking-wider uppercase transition-colors cursor-pointer ${
                   active
-                    ? 'text-white'
-                    : 'border border-white/10 bg-white/[0.03] text-slate-300 hover:border-purple-400/40 hover:text-white'
+                    ? 'text-[#050505]'
+                    : 'border border-[#D4AF37]/20 bg-white/[0.03] text-zinc-300 hover:border-[#F7E29C]/55 hover:text-[#F7E29C]'
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="activeGameFilter"
                     transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                    className="absolute inset-0 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 shadow-[0_0_24px_rgba(168,85,247,0.45)]"
+                    className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#F7E29C] via-[#D4AF37] to-[#A67C1E] shadow-[0_0_24px_rgba(212,175,55,0.4)]"
                   />
                 )}
                 <span className="relative z-10">{category}</span>

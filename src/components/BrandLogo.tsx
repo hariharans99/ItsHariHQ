@@ -29,43 +29,42 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         {animated && (
           <span
             aria-hidden="true"
-            className="absolute -inset-1 rounded-xl bg-gradient-to-tr from-blue-500/40 via-purple-500/40 to-fuchsia-500/40 blur-md opacity-70 group-hover:opacity-100 transition-opacity duration-500"
+            className="absolute -inset-1 rounded-xl bg-gradient-to-tr from-[#F7E29C]/35 via-[#D4AF37]/30 to-[#9A6E14]/35 blur-md opacity-65 group-hover:opacity-100 transition-opacity duration-500"
           />
         )}
         <svg
           viewBox="0 0 64 64"
           fill="none"
           aria-hidden="true"
-          className="relative h-full w-full drop-shadow-[0_0_14px_rgba(168,85,247,0.45)]"
+          className="relative h-full w-full drop-shadow-[0_0_14px_rgba(212,175,55,0.42)]"
         >
           <defs>
-            <linearGradient id="hqCrestBorder" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#3b82f6" />
-              <stop offset="50%" stopColor="#a855f7" />
-              <stop offset="100%" stopColor="#e2e8f0" />
+            <linearGradient id="hqGoldBorder" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#F7E29C" />
+              <stop offset="50%" stopColor="#D4AF37" />
+              <stop offset="100%" stopColor="#9A6E14" />
             </linearGradient>
-            <linearGradient id="hqCrestBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#12152a" />
-              <stop offset="100%" stopColor="#07070f" />
+            <linearGradient id="hqGoldBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#141311" />
+              <stop offset="100%" stopColor="#050505" />
             </linearGradient>
           </defs>
           <polygon
             points="32,3 58,17 58,47 32,61 6,47 6,17"
-            fill="url(#hqCrestBg)"
-            stroke="url(#hqCrestBorder)"
+            fill="url(#hqGoldBg)"
+            stroke="url(#hqGoldBorder)"
             strokeWidth="2.5"
           />
           <polygon
             points="32,10 52,21 52,43 32,54 12,43 12,21"
             fill="none"
-            stroke="#3b82f6"
-            strokeOpacity="0.28"
+            stroke="#D4AF37"
+            strokeOpacity="0.3"
             strokeWidth="1"
           />
-          {/* Stylized H + Q monogram */}
           <path
             d="M17 22V42M28 22V42M17 32H28"
-            stroke="#ffffff"
+            stroke="#FAFAFA"
             strokeWidth="3.2"
             strokeLinecap="square"
           />
@@ -73,12 +72,12 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
             cx="40.5"
             cy="32"
             r="7.5"
-            stroke="#c084fc"
+            stroke="url(#hqGoldBorder)"
             strokeWidth="3"
           />
           <path
             d="M42.5 34.5L47.5 41.5"
-            stroke="#00d4ff"
+            stroke="#F7E29C"
             strokeWidth="3.2"
             strokeLinecap="square"
           />
@@ -89,12 +88,12 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
           className={`font-display font-extrabold tracking-[0.16em] text-white ${titleSizes[size]}`}
         >
           HARI{' '}
-          <span className="bg-gradient-to-r from-blue-400 via-purple-400 to-slate-200 bg-clip-text text-transparent">
+          <span className="text-gold-gradient">
             HQ
           </span>
         </span>
         {showTagline && (
-          <span className="font-mono-hud mt-1 text-[10px] tracking-[0.26em] text-slate-400 uppercase">
+          <span className="font-mono-hud mt-1 text-[10px] tracking-[0.26em] text-zinc-400 uppercase">
             CREATE. PLAY. EXPLORE.
           </span>
         )}

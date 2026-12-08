@@ -122,10 +122,10 @@ export const HomePage: React.FC = () => {
   }, [reducedMotion]);
 
   return (
-    <div ref={rootRef} className="relative min-h-screen bg-[#06060b] text-white">
+    <div ref={rootRef} className="relative min-h-screen bg-[#050505] text-white">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[90] focus:rounded-lg focus:bg-purple-600 focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[90] focus:rounded-lg focus:bg-[#D4AF37] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-[#050505]"
       >
         Skip to main content
       </a>

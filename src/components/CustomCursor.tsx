@@ -57,13 +57,13 @@ export const CustomCursor: React.FC = () => {
         ref={ringRef}
         className={`fixed top-0 left-0 h-8 w-8 rounded-full border transition-[border-color,background-color,width,height] duration-200 ${
           isInteractive
-            ? 'border-purple-400/90 bg-purple-500/12 shadow-[0_0_24px_rgba(168,85,247,0.45)]'
-            : 'border-blue-400/45 bg-transparent'
+            ? 'border-[#F7E29C]/90 bg-[#D4AF37]/15 shadow-[0_0_24px_rgba(212,175,55,0.45)]'
+            : 'border-[#D4AF37]/45 bg-transparent'
         }`}
       />
       <div
         ref={dotRef}
-        className="fixed top-0 left-0 h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_12px_rgba(0,212,255,0.9)]"
+        className="fixed top-0 left-0 h-1.5 w-1.5 rounded-full bg-[#F7E29C] shadow-[0_0_12px_rgba(247,226,156,0.95)]"
       />
     </div>
   );

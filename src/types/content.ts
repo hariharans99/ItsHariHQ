@@ -26,7 +26,6 @@ export interface FeaturedGame {
   youtubeVideoId: string;
   gameplayLabel: string;
   platform: string;
-  accentColor: 'blue' | 'purple' | 'crimson';
   featured?: boolean;
 }
 

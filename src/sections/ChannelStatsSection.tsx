@@ -81,28 +81,28 @@ export const ChannelStatsSection: React.FC<ChannelStatsSectionProps> = ({
       label: 'Subscribers',
       value: displayValues.subscribers,
       icon: Users,
-      accent: 'from-blue-500/20 to-cyan-500/10 text-cyan-300 border-blue-500/30',
+      accent: 'from-[#F7E29C]/20 to-[#D4AF37]/10 text-[#F7E29C] border-[#D4AF37]/35',
     },
     {
       id: 'views',
       label: 'Total Views',
       value: displayValues.totalViews,
       icon: Eye,
-      accent: 'from-purple-500/20 to-fuchsia-500/10 text-purple-300 border-purple-500/30',
+      accent: 'from-[#D4AF37]/20 to-[#9A6E14]/10 text-[#F7E29C] border-[#D4AF37]/35',
     },
     {
       id: 'videos',
       label: 'Videos Uploaded',
       value: displayValues.videosUploaded,
       icon: Video,
-      accent: 'from-blue-600/20 to-purple-500/10 text-blue-300 border-blue-400/30',
+      accent: 'from-[#F7E29C]/15 to-[#9A6E14]/15 text-[#D4AF37] border-[#D4AF37]/35',
     },
     {
       id: 'games',
       label: 'Games Featured',
       value: displayValues.gamesFeatured,
       icon: Gamepad2,
-      accent: 'from-fuchsia-500/20 to-purple-500/10 text-fuchsia-300 border-fuchsia-400/30',
+      accent: 'from-[#D4AF37]/20 to-[#F7E29C]/10 text-[#F7E29C] border-[#D4AF37]/35',
     },
   ];
 
@@ -110,7 +110,7 @@ export const ChannelStatsSection: React.FC<ChannelStatsSectionProps> = ({
     <section id="stats" ref={sectionRef} className="relative py-24 sm:py-28">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-500/40 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D4AF37]/40 to-transparent"
       />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -121,12 +121,8 @@ export const ChannelStatsSection: React.FC<ChannelStatsSectionProps> = ({
             description="Authentic HARI HQ channel metrics synced directly from YouTube Data API v3 when configured, or from our editable channel baseline."
           />
 
-          <span className="font-mono-hud inline-flex items-center gap-2 self-start rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-[11px] text-slate-300 lg:self-auto">
-            <span
-              className={`h-2 w-2 rounded-full ${
-                stats.source === 'youtube-api' ? 'bg-emerald-400' : 'bg-blue-400'
-              }`}
-            />
+          <span className="font-mono-hud inline-flex items-center gap-2 self-start rounded-full border border-[#D4AF37]/25 bg-white/[0.03] px-3.5 py-1.5 text-[11px] text-zinc-300 lg:self-auto">
+            <span className="h-2 w-2 rounded-full bg-[#D4AF37]" />
             {stats.source === 'youtube-api'
               ? stats.lastUpdated
               : `Channel Snapshot (${stats.lastUpdated}) • Editable in siteConfig.ts`}
@@ -143,17 +139,17 @@ export const ChannelStatsSection: React.FC<ChannelStatsSectionProps> = ({
               >
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -top-12 -right-12 h-32 w-32 rounded-full bg-purple-600/15 blur-2xl"
+                  className="pointer-events-none absolute -top-12 -right-12 h-32 w-32 rounded-full bg-[#D4AF37]/12 blur-2xl"
                 />
                 <div
                   className={`mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl border bg-gradient-to-br ${card.accent}`}
                 >
                   <Icon className="h-5 w-5" />
                 </div>
-                <p className="font-display text-3xl font-black tracking-tight text-white sm:text-4xl">
+                <p className="font-display text-3xl font-black tracking-tight text-gold-gradient sm:text-4xl">
                   {card.value.toLocaleString()}
                 </p>
-                <p className="font-heading mt-2 text-sm font-semibold tracking-wider text-slate-300 uppercase">
+                <p className="font-heading mt-2 text-sm font-semibold tracking-wider text-zinc-300 uppercase">
                   {card.label}
                 </p>
               </div>

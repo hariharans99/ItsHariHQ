@@ -21,13 +21,6 @@ const iconByPlatform: Record<
   kick: KickIcon,
 };
 
-const accentByPlatform: Record<SocialLinkItem['id'], string> = {
-  youtube: 'hover:border-red-500/50 hover:shadow-[0_0_30px_rgba(239,68,68,0.18)]',
-  discord: 'hover:border-indigo-400/50 hover:shadow-[0_0_30px_rgba(129,140,248,0.22)]',
-  x: 'hover:border-blue-400/50 hover:shadow-[0_0_30px_rgba(59,130,246,0.2)]',
-  kick: 'hover:border-emerald-400/50 hover:shadow-[0_0_30px_rgba(52,211,153,0.18)]',
-};
-
 export const CommunitySection: React.FC = () => {
   const discordLink = siteConfig.socials.find((s) => s.id === 'discord');
 
@@ -35,7 +28,7 @@ export const CommunitySection: React.FC = () => {
     <section id="community" className="relative py-24 sm:py-32">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-purple-500/40 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D4AF37]/40 to-transparent"
       />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -46,22 +39,22 @@ export const CommunitySection: React.FC = () => {
           align="center"
         />
 
-        {/* Featured Discord & YouTube Banner */}
-        <div className="gsap-reveal relative mt-12 overflow-hidden rounded-3xl border border-purple-500/30 bg-gradient-to-r from-[#0e1226] via-[#13112b] to-[#0d1020] p-6 sm:p-10 shadow-[0_0_60px_rgba(168,85,247,0.16)]">
+        {/* Featured Discord & YouTube Gold Banner */}
+        <div className="gsap-reveal relative mt-12 overflow-hidden rounded-3xl border border-[#D4AF37]/35 bg-gradient-to-r from-[#11100c] via-[#15130d] to-[#0a0a0c] p-6 sm:p-10 shadow-[0_0_60px_rgba(212,175,55,0.14)]">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-24 -bottom-24 h-72 w-72 rounded-full bg-purple-600/25 blur-3xl"
+            className="pointer-events-none absolute -right-24 -bottom-24 h-72 w-72 rounded-full bg-[#D4AF37]/18 blur-3xl"
           />
           <div className="relative flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
             <div className="max-w-xl">
-              <span className="font-mono-hud inline-flex items-center gap-2 rounded-full border border-indigo-400/35 bg-indigo-500/15 px-3 py-1 text-[11px] tracking-wider text-indigo-200 uppercase">
+              <span className="font-mono-hud inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/40 bg-[#D4AF37]/12 px-3 py-1 text-[11px] tracking-wider text-[#F7E29C] uppercase">
                 <DiscordIcon className="h-3.5 w-3.5" />
                 Official Discord &amp; YouTube Squad
               </span>
               <h3 className="font-display mt-3 text-2xl font-bold text-white sm:text-3xl">
                 SQUAD UP WITH HARI HQ
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-300 sm:text-base">
+              <p className="mt-2 text-sm leading-relaxed text-zinc-300 sm:text-base">
                 Join live voice lobbies for BGMI &amp; co-op challenges, get instant notifications before streams go live, and connect directly with the community.
               </p>
             </div>
@@ -72,7 +65,7 @@ export const CommunitySection: React.FC = () => {
                   href={discordLink.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-heading gap-2 rounded-xl bg-indigo-600 px-6 py-3.5 text-xs font-bold tracking-[0.16em] text-white uppercase shadow-[0_0_28px_rgba(99,102,241,0.45)] hover:bg-indigo-500"
+                  className="btn-gold-foil font-heading gap-2 rounded-xl px-6 py-3.5 text-xs font-bold tracking-[0.16em] uppercase"
                 >
                   <DiscordIcon className="h-4 w-4" />
                   Join Discord Server
@@ -82,7 +75,7 @@ export const CommunitySection: React.FC = () => {
                 href={siteConfig.brand.subscribeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-heading gap-2 rounded-xl border border-purple-400/45 bg-purple-600/20 px-6 py-3.5 text-xs font-bold tracking-[0.16em] text-white uppercase hover:bg-purple-600/35"
+                className="font-heading gap-2 rounded-xl border border-[#D4AF37]/45 bg-[#D4AF37]/10 px-6 py-3.5 text-xs font-bold tracking-[0.16em] text-[#F7E29C] uppercase hover:border-[#F7E29C] hover:bg-[#D4AF37]/20 hover:text-white"
               >
                 <YouTubeIcon className="h-4 w-4" />
                 Subscribe on YouTube
@@ -91,7 +84,7 @@ export const CommunitySection: React.FC = () => {
           </div>
         </div>
 
-        {/* All Social Hubs (YouTube, Discord, X, Kick) */}
+        {/* Monochrome Black & Gold Social Hub Cards */}
         <div className="gsap-stagger-group mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {siteConfig.socials.map((social) => {
             const Icon = iconByPlatform[social.id];
@@ -101,28 +94,28 @@ export const CommunitySection: React.FC = () => {
                 href={social.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`gsap-stagger-item glass-panel group flex flex-col justify-between rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 ${accentByPlatform[social.id]}`}
+                className="gsap-stagger-item glass-panel glass-panel-hover group flex flex-col justify-between rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1"
               >
                 <div>
                   <div className="flex items-start justify-between gap-3">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white transition-colors group-hover:border-purple-400/40 group-hover:text-cyan-300">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#D4AF37]/30 bg-[#D4AF37]/10 text-[#F7E29C] transition-colors group-hover:border-[#F7E29C]/70 group-hover:bg-[#D4AF37]/20">
                       <Icon className="h-5 w-5" />
                     </div>
-                    <ArrowUpRight className="h-5 w-5 text-slate-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+                    <ArrowUpRight className="h-5 w-5 text-zinc-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#F7E29C]" />
                   </div>
 
-                  <h3 className="font-display mt-5 text-lg font-bold text-white">
+                  <h3 className="font-display mt-5 text-lg font-bold text-white group-hover:text-[#F7E29C] transition-colors">
                     {social.label}
                   </h3>
-                  <p className="font-mono-hud mt-0.5 text-xs text-purple-300">
+                  <p className="font-mono-hud mt-0.5 text-xs text-[#D4AF37]">
                     {social.handle}
                   </p>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-400">
+                  <p className="mt-3 text-sm leading-relaxed text-zinc-400">
                     {social.description}
                   </p>
                 </div>
 
-                <span className="font-heading mt-5 inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-cyan-300 uppercase group-hover:text-white">
+                <span className="font-heading mt-5 inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#F7E29C] uppercase group-hover:text-white">
                   {social.cta} →
                 </span>
               </a>

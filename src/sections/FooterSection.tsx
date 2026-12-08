@@ -25,7 +25,7 @@ const iconMap: Record<
 
 export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenPrivacy }) => {
   return (
-    <footer className="relative border-t border-white/10 bg-[#050509] pt-16 pb-10">
+    <footer className="relative border-t border-[#D4AF37]/20 bg-[#040405] pt-16 pb-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-12">
           {/* Brand Column */}
@@ -33,14 +33,14 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenPrivacy }) =
             <a href="#home" aria-label="Back to top">
               <BrandLogo size="lg" showTagline animated />
             </a>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-zinc-400">
               {siteConfig.brand.heroSupport} Official home for live gameplay, co-op story playlists, and community gaming adventures.
             </p>
           </div>
 
           {/* Navigation Column */}
           <div className="md:col-span-3">
-            <h3 className="font-mono-hud text-xs font-semibold tracking-[0.2em] text-purple-300 uppercase">
+            <h3 className="font-mono-hud text-xs font-semibold tracking-[0.2em] text-[#D4AF37] uppercase">
               Navigation
             </h3>
             <ul className="mt-4 grid grid-cols-2 gap-2.5 text-sm">
@@ -48,7 +48,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenPrivacy }) =
                 <li key={item.href}>
                   <a
                     href={item.href}
-                    className="text-slate-400 transition-colors hover:text-white"
+                    className="text-zinc-400 transition-colors hover:text-[#F7E29C]"
                   >
                     {item.label}
                   </a>
@@ -59,7 +59,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenPrivacy }) =
 
           {/* Socials Column */}
           <div className="md:col-span-4">
-            <h3 className="font-mono-hud text-xs font-semibold tracking-[0.2em] text-cyan-300 uppercase">
+            <h3 className="font-mono-hud text-xs font-semibold tracking-[0.2em] text-[#F7E29C] uppercase">
               Connect Across Platforms
             </h3>
             <div className="mt-4 flex flex-wrap gap-2.5">
@@ -73,34 +73,34 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenPrivacy }) =
                     rel="noopener noreferrer"
                     aria-label={`${social.label} (${social.handle})`}
                     title={social.label}
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition-all hover:border-purple-400/60 hover:bg-purple-600/20 hover:text-white"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#D4AF37]/25 bg-white/[0.03] text-zinc-300 transition-all hover:border-[#F7E29C]/70 hover:bg-[#D4AF37]/15 hover:text-[#F7E29C]"
                   >
                     <Icon className="h-4 w-4" />
                   </a>
                 );
               })}
             </div>
-            <p className="font-mono-hud mt-4 text-xs text-slate-500">
+            <p className="font-mono-hud mt-4 text-xs text-zinc-500">
               {siteConfig.brand.tagline}
             </p>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-slate-500 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[#D4AF37]/15 pt-8 text-xs text-zinc-500 sm:flex-row">
           <p>© {new Date().getFullYear()} {siteConfig.brand.name}. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <a
               href={siteConfig.brand.youtubeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-slate-300 transition-colors"
+              className="hover:text-[#F7E29C] transition-colors"
             >
               YouTube ({siteConfig.brand.handle})
             </a>
             <button
               type="button"
               onClick={onOpenPrivacy}
-              className="hover:text-slate-300 transition-colors cursor-pointer"
+              className="hover:text-[#F7E29C] transition-colors cursor-pointer"
             >
               Privacy Policy
             </button>
