@@ -20,18 +20,25 @@ function getApiKey(): string {
 
 function inferVideoCategory(title: string): Exclude<VideoCategory, 'All Videos'> {
   const lower = title.toLowerCase();
-  if (lower.includes('ollama') || lower.includes('gemma') || lower.includes('ai')) {
+  if (
+    lower.includes('ollama') ||
+    lower.includes('gemma') ||
+    lower.includes('streamer.bot') ||
+    /\bai\b/i.test(title)
+  ) {
     return 'Stream Tech & AI';
   }
-  if (lower.includes('gta')) return 'GTA V';
-  if (lower.includes('pubg pc')) return 'PUBG PC';
-  if (lower.includes('it takes two') || lower.includes('a way out')) {
-    return 'Co-op & Story';
+  if (
+    lower.includes('it takes two') ||
+    lower.includes('a way out') ||
+    lower.includes('anomaly') ||
+    lower.includes('green hell') ||
+    lower.includes('horror') ||
+    lower.includes('co-op')
+  ) {
+    return 'Co-op & Horror';
   }
-  if (lower.includes('anomaly') || lower.includes('green hell') || lower.includes('horror')) {
-    return 'Horror & Survival';
-  }
-  return 'BGMI';
+  return 'Action & Battlegrounds';
 }
 
 function formatDate(iso: string): string {

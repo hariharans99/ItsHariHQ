@@ -12,7 +12,11 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ stats }) => {
   const pillarIcons = [Zap, Shield, Cpu];
 
   return (
-    <section id="about" className="relative py-24 sm:py-32">
+    <section id="about" className="relative scroll-mt-20 py-20 sm:py-28">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D4AF37]/35 to-transparent"
+      />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Creator Visual Portrait Frame */}

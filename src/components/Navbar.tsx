@@ -11,28 +11,113 @@ interface NavbarProps {
   liveStatus: LiveStatusData;
 }
 
+const TRACKED_SECTIONS = [
+  '#home',
+  '#about',
+  '#games',
+  '#videos',
+  '#live',
+  '#community',
+] as const;
+
 export const Navbar: React.FC<NavbarProps> = ({ liveStatus }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>('#home');
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 36);
-    onScroll();
+    let rafId = 0;
+
+    const updateScrollState = () => {
+      const scrollY = window.scrollY;
+      setScrolled(scrollY > 36);
+
+      if (scrollY <= 40) {
+        setActiveSection('#home');
+        return;
+      }
+
+      const nearBottom =
+        window.innerHeight + scrollY >=
+        document.documentElement.scrollHeight - 48;
+      if (nearBottom) {
+        setActiveSection('#community');
+        return;
+      }
+
+      const thresholdY = Math.max(140, Math.round(window.innerHeight * 0.25));
+      let current = '#home';
+      for (const selector of TRACKED_SECTIONS) {
+        const el = document.querySelector(selector);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= thresholdY) {
+          current = selector;
+        }
+      }
+      setActiveSection(current);
+    };
+
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        updateScrollState();
+      });
+    };
+
+    updateScrollState();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+
+    let observer: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(
+        () => {
+          updateScrollState();
+        },
+        {
+          rootMargin: '-20% 0px -60% 0px',
+          threshold: [0, 0.25, 0.5],
+        },
+      );
+
+      for (const selector of TRACKED_SECTIONS) {
+        const el = document.querySelector(selector);
+        if (el) observer.observe(el);
+      }
+    }
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+      observer?.disconnect();
+    };
   }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setMobileOpen(false);
     };
+    const onResize = () => {
+      if (window.innerWidth >= 1024) {
+        setMobileOpen(false);
+      }
+    };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('resize', onResize);
+    };
   }, []);
 
-  const handleNavClick = () => {
+  const handleNavClick = (href?: string) => {
+    if (href && TRACKED_SECTIONS.includes(href as (typeof TRACKED_SECTIONS)[number])) {
+      setActiveSection(href);
+    }
     setMobileOpen(false);
   };
+
+  const isLiveActive = activeSection === '#live';
 
   return (
     <header
@@ -48,6 +133,7 @@ export const Navbar: React.FC<NavbarProps> = ({ liveStatus }) => {
       >
         <a
           href="#home"
+          onClick={() => handleNavClick('#home')}
           aria-label="HARI HQ Home"
           className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] rounded-lg"
         >
@@ -55,26 +141,41 @@ export const Navbar: React.FC<NavbarProps> = ({ liveStatus }) => {
         </a>
 
         {/* Desktop Nav */}
-        <ul className="hidden items-center gap-6 lg:flex">
-          {siteConfig.navigation.map((item) => (
-            <li key={item.href}>
-              <a
-                href={item.href}
-                className="font-heading relative text-sm font-semibold tracking-wider text-zinc-300 uppercase transition-colors hover:text-[#F7E29C] after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:w-0 after:bg-gradient-to-r after:from-[#D4AF37] after:to-[#F7E29C] after:transition-all after:duration-300 hover:after:w-full"
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
+        <ul className="hidden items-center gap-7 lg:flex">
+          {siteConfig.navigation.map((item) => {
+            const isActive = activeSection === item.href;
+            return (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  onClick={() => handleNavClick(item.href)}
+                  aria-current={isActive ? 'location' : undefined}
+                  className={`font-heading relative py-1 text-sm font-semibold tracking-wider uppercase transition-colors after:absolute after:-bottom-0.5 after:left-0 after:h-[2px] after:bg-gradient-to-r after:from-[#D4AF37] after:to-[#F7E29C] after:transition-all after:duration-300 ${
+                    isActive
+                      ? 'text-[#F7E29C] after:w-full after:opacity-100'
+                      : 'text-zinc-300 hover:text-[#F7E29C] after:w-0 hover:after:w-full'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              </li>
+            );
+          })}
         </ul>
 
         {/* Actions */}
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center gap-3.5 lg:flex">
           <a
             href="#live"
-            className={`font-mono-hud inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[11px] font-medium tracking-wider uppercase transition-colors ${
+            onClick={() => handleNavClick('#live')}
+            aria-current={isLiveActive ? 'location' : undefined}
+            className={`font-mono-hud inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[11px] font-medium tracking-wider uppercase transition-all ${
               liveStatus.isLive
-                ? 'border-red-500/50 bg-red-500/15 text-red-200 hover:bg-red-500/25'
+                ? isLiveActive
+                  ? 'border-red-400 bg-red-500/25 text-white shadow-[0_0_18px_rgba(239,68,68,0.35)]'
+                  : 'border-red-500/50 bg-red-500/15 text-red-200 hover:bg-red-500/25'
+                : isLiveActive
+                ? 'border-[#F7E29C]/75 bg-[#D4AF37]/20 text-[#F7E29C] shadow-[0_0_18px_rgba(212,175,55,0.22)]'
                 : 'border-[#D4AF37]/25 bg-[#D4AF37]/8 text-[#F7E29C] hover:border-[#F7E29C]/60 hover:bg-[#D4AF37]/15'
             }`}
           >
@@ -121,23 +222,42 @@ export const Navbar: React.FC<NavbarProps> = ({ liveStatus }) => {
             transition={{ duration: 0.25 }}
             className="overflow-hidden border-t border-[#D4AF37]/20 bg-[#080809]/95 backdrop-blur-xl lg:hidden"
           >
-            <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-6 sm:px-6">
-              {siteConfig.navigation.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={handleNavClick}
-                  className="font-heading rounded-lg px-3 py-2 text-base font-semibold tracking-wider text-zinc-200 uppercase hover:bg-[#D4AF37]/10 hover:text-[#F7E29C]"
-                >
-                  {item.label}
-                </a>
-              ))}
+            <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 sm:px-6">
+              {siteConfig.navigation.map((item) => {
+                const isActive = activeSection === item.href;
+                return (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => handleNavClick(item.href)}
+                    aria-current={isActive ? 'location' : undefined}
+                    className={`font-heading flex items-center justify-between rounded-lg border-l-2 px-3.5 py-2.5 text-base font-semibold tracking-wider uppercase transition-colors ${
+                      isActive
+                        ? 'border-[#D4AF37] bg-[#D4AF37]/12 text-[#F7E29C]'
+                        : 'border-transparent text-zinc-200 hover:bg-[#D4AF37]/10 hover:text-[#F7E29C]'
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    {isActive && (
+                      <span
+                        aria-hidden="true"
+                        className="h-1.5 w-1.5 rounded-full bg-[#F7E29C]"
+                      />
+                    )}
+                  </a>
+                );
+              })}
 
               <div className="mt-3 flex flex-col gap-3 border-t border-[#D4AF37]/20 pt-4">
                 <a
                   href="#live"
-                  onClick={handleNavClick}
-                  className="font-mono-hud inline-flex items-center justify-center gap-2 rounded-lg border border-[#D4AF37]/30 bg-[#D4AF37]/10 px-4 py-2.5 text-xs tracking-wider text-[#F7E29C] uppercase"
+                  onClick={() => handleNavClick('#live')}
+                  aria-current={isLiveActive ? 'location' : undefined}
+                  className={`font-mono-hud inline-flex items-center justify-center gap-2 rounded-lg border px-4 py-2.5 text-xs tracking-wider uppercase transition-colors ${
+                    isLiveActive
+                      ? 'border-[#F7E29C]/75 bg-[#D4AF37]/20 text-[#F7E29C]'
+                      : 'border-[#D4AF37]/30 bg-[#D4AF37]/10 text-[#F7E29C] hover:border-[#F7E29C]/60'
+                  }`}
                 >
                   <Radio
                     className={`h-4 w-4 ${

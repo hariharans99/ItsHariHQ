@@ -29,6 +29,14 @@
     overflow-x: hidden;
   }
 
+  a[href],
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  summary {
+    cursor: pointer;
+  }
+
   ::-webkit-scrollbar {
     width: 8px;
   }

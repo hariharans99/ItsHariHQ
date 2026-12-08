@@ -1,19 +1,13 @@
 export type GameCategory =
   | 'All Games'
-  | 'Adventure Games'
-  | 'Horror Games'
-  | 'Story Mode Games'
-  | 'Multiplayer Games'
-  | 'Co-op Games'
-  | 'Trending Games';
+  | 'Trending'
+  | 'Multiplayer & Co-op'
+  | 'Story & Survival';
 
 export type VideoCategory =
   | 'All Videos'
-  | 'BGMI'
-  | 'GTA V'
-  | 'PUBG PC'
-  | 'Co-op & Story'
-  | 'Horror & Survival'
+  | 'Action & Battlegrounds'
+  | 'Co-op & Horror'
   | 'Stream Tech & AI';
 
 export interface FeaturedGame {

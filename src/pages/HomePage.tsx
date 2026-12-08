@@ -68,7 +68,7 @@ export const HomePage: React.FC = () => {
       const el = document.querySelector(hash);
       if (el) {
         e.preventDefault();
-        lenis.scrollTo(el as HTMLElement, { offset: -64 });
+        lenis.scrollTo(el as HTMLElement, { offset: -72 });
       }
     };
     document.addEventListener('click', handleAnchorClick);

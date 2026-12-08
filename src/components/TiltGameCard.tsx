@@ -96,7 +96,7 @@ export const TiltGameCard: React.FC<TiltGameCardProps> = ({ game, onPlayVideo })
                 key={cat}
                 className="font-mono-hud rounded-full border border-[#D4AF37]/25 bg-[#D4AF37]/10 px-2.5 py-0.5 text-[10px] tracking-wider text-[#F7E29C] uppercase"
               >
-                {cat.replace(' Games', '')}
+                {cat}
               </span>
             ))}
           </div>

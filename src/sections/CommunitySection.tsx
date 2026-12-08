@@ -25,7 +25,7 @@ export const CommunitySection: React.FC = () => {
   const discordLink = siteConfig.socials.find((s) => s.id === 'discord');
 
   return (
-    <section id="community" className="relative py-24 sm:py-32">
+    <section id="community" className="relative scroll-mt-20 py-20 sm:py-28">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D4AF37]/40 to-transparent"

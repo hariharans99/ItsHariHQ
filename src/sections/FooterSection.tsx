@@ -43,7 +43,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenPrivacy }) =
             <h3 className="font-mono-hud text-xs font-semibold tracking-[0.2em] text-[#D4AF37] uppercase">
               Navigation
             </h3>
-            <ul className="mt-4 grid grid-cols-2 gap-2.5 text-sm">
+            <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm">
               {siteConfig.navigation.map((item) => (
                 <li key={item.href}>
                   <a
@@ -54,6 +54,14 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenPrivacy }) =
                   </a>
                 </li>
               ))}
+              <li>
+                <a
+                  href="#live"
+                  className="text-zinc-400 transition-colors hover:text-[#F7E29C]"
+                >
+                  Live Stream
+                </a>
+              </li>
             </ul>
           </div>
 

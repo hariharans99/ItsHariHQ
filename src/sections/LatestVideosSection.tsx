@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Film } from 'lucide-react';
 import { SectionHeader } from '../components/SectionHeader';
@@ -20,16 +20,58 @@ export const LatestVideosSection: React.FC<LatestVideosSectionProps> = ({
   const [selectedCategory, setSelectedCategory] =
     useState<VideoCategory>('All Videos');
   const [showAll, setShowAll] = useState(false);
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+
+  const categoryCounts = useMemo(() => {
+    const counts: Record<VideoCategory, number> = {
+      'All Videos': videos.length,
+      'Action & Battlegrounds': 0,
+      'Co-op & Horror': 0,
+      'Stream Tech & AI': 0,
+    };
+    for (const video of videos) {
+      counts[video.category] += 1;
+    }
+    return counts;
+  }, [videos]);
 
   const filteredVideos = useMemo(() => {
     if (selectedCategory === 'All Videos') return videos;
     return videos.filter((v) => v.category === selectedCategory);
   }, [videos, selectedCategory]);
 
+  const selectCategory = (category: VideoCategory) => {
+    setSelectedCategory(category);
+    setShowAll(false);
+  };
+
+  const handleTabKeyDown = (
+    e: React.KeyboardEvent<HTMLButtonElement>,
+    index: number,
+  ) => {
+    const categories = siteConfig.videoCategories;
+    let nextIndex: number | null = null;
+
+    if (e.key === 'ArrowRight') {
+      nextIndex = (index + 1) % categories.length;
+    } else if (e.key === 'ArrowLeft') {
+      nextIndex = (index - 1 + categories.length) % categories.length;
+    } else if (e.key === 'Home') {
+      nextIndex = 0;
+    } else if (e.key === 'End') {
+      nextIndex = categories.length - 1;
+    }
+
+    if (nextIndex === null) return;
+    e.preventDefault();
+    selectCategory(categories[nextIndex]);
+    tabRefs.current[nextIndex]?.focus();
+  };
+
   const visibleVideos = showAll ? filteredVideos : filteredVideos.slice(0, 6);
 
   return (
-    <section id="videos" className="relative py-24 sm:py-32">
+    <section id="videos" className="relative scroll-mt-20 py-20 sm:py-28">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D4AF37]/40 to-transparent"
@@ -66,19 +108,22 @@ export const LatestVideosSection: React.FC<LatestVideosSectionProps> = ({
           aria-label="Filter YouTube videos"
           className="mt-10 flex flex-wrap gap-2"
         >
-          {siteConfig.videoCategories.map((cat) => {
+          {siteConfig.videoCategories.map((cat, index) => {
             const active = selectedCategory === cat;
+            const count = categoryCounts[cat];
             return (
               <button
                 key={cat}
+                ref={(el) => {
+                  tabRefs.current[index] = el;
+                }}
                 role="tab"
                 type="button"
                 aria-selected={active}
-                onClick={() => {
-                  setSelectedCategory(cat);
-                  setShowAll(false);
-                }}
-                className={`font-heading relative rounded-xl px-4 py-2 text-xs font-bold tracking-wider uppercase transition-colors cursor-pointer ${
+                tabIndex={active ? 0 : -1}
+                onClick={() => selectCategory(cat)}
+                onKeyDown={(e) => handleTabKeyDown(e, index)}
+                className={`font-heading relative inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold tracking-wider uppercase transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F7E29C] ${
                   active
                     ? 'text-[#050505]'
                     : 'border border-[#D4AF37]/20 bg-white/[0.03] text-zinc-300 hover:border-[#F7E29C]/55 hover:text-[#F7E29C]'
@@ -92,6 +137,15 @@ export const LatestVideosSection: React.FC<LatestVideosSectionProps> = ({
                   />
                 )}
                 <span className="pointer-events-none relative z-10">{cat}</span>
+                <span
+                  className={`font-mono-hud pointer-events-none relative z-10 rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${
+                    active
+                      ? 'bg-[#050505]/15 text-[#050505]'
+                      : 'bg-[#D4AF37]/10 text-[#F7E29C]/85'
+                  }`}
+                >
+                  {count}
+                </span>
               </button>
             );
           })}

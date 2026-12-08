@@ -1,70 +1,92 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
-const INTERACTIVE_SELECTOR =
-  'a, button, [role="tab"], input, textarea, select, [data-cursor="interactive"]';
+const LERP_FACTOR = 0.22;
+const CONVERGE_EPSILON = 0.05;
+
+function formatGlowBackground(x: number, y: number): string {
+  return `radial-gradient(520px circle at ${x.toFixed(1)}px ${y.toFixed(1)}px, rgba(247, 226, 156, 0.11), rgba(212, 175, 55, 0.055) 38%, transparent 72%)`;
+}
 
 export const CustomCursor: React.FC = () => {
   const reducedMotion = useReducedMotion();
-  const wrapperRef = useRef<HTMLDivElement>(null);
-  const ringRef = useRef<HTMLDivElement>(null);
-  const dotRef = useRef<HTMLDivElement>(null);
-  const [enabled, setEnabled] = useState(false);
+  const spotlightRef = useRef<HTMLDivElement>(null);
+  const [finePointer, setFinePointer] = useState<boolean>(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return false;
+    return window.matchMedia('(pointer: fine)').matches;
+  });
+
+  const enabled = !reducedMotion && finePointer;
 
   const stateRef = useRef({
     targetX: -100,
     targetY: -100,
-    ringX: -100,
-    ringY: -100,
-    scale: 1,
-    targetScale: 1,
+    currentX: -100,
+    currentY: -100,
     hasMoved: false,
     visible: false,
-    interactive: false,
+    dirty: false,
   });
 
   useEffect(() => {
-    if (reducedMotion || typeof window === 'undefined') {
-      setEnabled(false);
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mediaQuery = window.matchMedia('(pointer: fine)');
+    const onChange = (event: MediaQueryListEvent) => {
+      setFinePointer(event.matches);
+    };
+    setFinePointer(mediaQuery.matches);
+    mediaQuery.addEventListener('change', onChange);
+    return () => mediaQuery.removeEventListener('change', onChange);
+  }, []);
+
+  useEffect(() => {
+    if (!enabled || typeof window === 'undefined') {
       return;
     }
-    const finePointer = window.matchMedia('(pointer: fine)').matches;
-    if (!finePointer) {
-      setEnabled(false);
-      return;
-    }
-    setEnabled(true);
 
     let rafId = 0;
 
+    const applySpotlight = (x: number, y: number) => {
+      const spotlight = spotlightRef.current;
+      if (!spotlight) return;
+      spotlight.style.background = formatGlowBackground(x, y);
+      spotlight.dataset.cursorX = x.toFixed(1);
+      spotlight.dataset.cursorY = y.toFixed(1);
+    };
+
     const applyVisibility = (visible: boolean) => {
+      if (stateRef.current.visible === visible) return;
       stateRef.current.visible = visible;
-      if (wrapperRef.current) {
-        wrapperRef.current.style.opacity = visible ? '1' : '0';
+      if (spotlightRef.current) {
+        spotlightRef.current.style.opacity = visible ? '1' : '0';
       }
     };
 
-    const applyInteractiveStyle = (interactive: boolean) => {
-      if (stateRef.current.interactive === interactive) return;
-      stateRef.current.interactive = interactive;
-      stateRef.current.targetScale = interactive ? 1.45 : 1;
-      const ring = ringRef.current;
-      if (!ring) return;
-      ring.dataset.interactive = interactive ? 'true' : 'false';
-      if (interactive) {
-        ring.classList.remove('border-[#D4AF37]/45', 'bg-transparent');
-        ring.classList.add(
-          'border-[#F7E29C]/90',
-          'bg-[#D4AF37]/15',
-          'shadow-[0_0_24px_rgba(212,175,55,0.45)]',
-        );
-      } else {
-        ring.classList.remove(
-          'border-[#F7E29C]/90',
-          'bg-[#D4AF37]/15',
-          'shadow-[0_0_24px_rgba(212,175,55,0.45)]',
-        );
-        ring.classList.add('border-[#D4AF37]/45', 'bg-transparent');
+    const loop = () => {
+      rafId = 0;
+      const s = stateRef.current;
+      if (!s.hasMoved || !s.dirty) return;
+
+      const dx = s.targetX - s.currentX;
+      const dy = s.targetY - s.currentY;
+
+      if (Math.abs(dx) < CONVERGE_EPSILON && Math.abs(dy) < CONVERGE_EPSILON) {
+        s.currentX = s.targetX;
+        s.currentY = s.targetY;
+        applySpotlight(s.currentX, s.currentY);
+        s.dirty = false;
+        return;
+      }
+
+      s.currentX += dx * LERP_FACTOR;
+      s.currentY += dy * LERP_FACTOR;
+      applySpotlight(s.currentX, s.currentY);
+      rafId = window.requestAnimationFrame(loop);
+    };
+
+    const scheduleLoop = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(loop);
       }
     };
 
@@ -74,33 +96,31 @@ export const CustomCursor: React.FC = () => {
         return;
       }
 
+      const target = e.target as Element | null;
+      const overIframe = target?.tagName === 'IFRAME';
+
       const s = stateRef.current;
       s.targetX = e.clientX;
       s.targetY = e.clientY;
 
       if (!s.hasMoved) {
-        s.ringX = e.clientX;
-        s.ringY = e.clientY;
+        s.currentX = e.clientX;
+        s.currentY = e.clientY;
         s.hasMoved = true;
+        s.dirty = false;
+        applySpotlight(s.currentX, s.currentY);
+      } else if (!overIframe) {
+        s.dirty = true;
+        scheduleLoop();
       }
 
-      if (dotRef.current) {
-        dotRef.current.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`;
-      }
-
-      const target = e.target as Element | null;
-      const overIframe = target?.tagName === 'IFRAME';
       applyVisibility(!overIframe);
-      applyInteractiveStyle(
-        Boolean(!overIframe && target?.closest(INTERACTIVE_SELECTOR)),
-      );
     };
 
     const handlePointerOver = (e: PointerEvent) => {
       const target = e.target as Element | null;
       if (target?.tagName === 'IFRAME') {
         applyVisibility(false);
-        applyInteractiveStyle(false);
       }
     };
 
@@ -108,27 +128,11 @@ export const CustomCursor: React.FC = () => {
       // relatedTarget is null when leaving viewport or entering a cross-origin iframe
       if (!e.relatedTarget) {
         applyVisibility(false);
-        applyInteractiveStyle(false);
       }
     };
 
     const handleLeave = () => {
       applyVisibility(false);
-      applyInteractiveStyle(false);
-    };
-
-    const loop = () => {
-      const s = stateRef.current;
-      if (s.hasMoved) {
-        s.ringX += (s.targetX - s.ringX) * 0.32;
-        s.ringY += (s.targetY - s.ringY) * 0.32;
-        s.scale += (s.targetScale - s.scale) * 0.25;
-
-        if (ringRef.current) {
-          ringRef.current.style.transform = `translate3d(${s.ringX}px, ${s.ringY}px, 0) translate(-50%, -50%) scale(${s.scale.toFixed(3)})`;
-        }
-      }
-      rafId = window.requestAnimationFrame(loop);
     };
 
     window.addEventListener('pointermove', handlePointerMove, { passive: true });
@@ -136,7 +140,6 @@ export const CustomCursor: React.FC = () => {
     document.addEventListener('pointerout', handlePointerOut, { passive: true });
     document.addEventListener('mouseleave', handleLeave);
     window.addEventListener('blur', handleLeave);
-    rafId = window.requestAnimationFrame(loop);
 
     return () => {
       window.removeEventListener('pointermove', handlePointerMove);
@@ -144,30 +147,23 @@ export const CustomCursor: React.FC = () => {
       document.removeEventListener('pointerout', handlePointerOut);
       document.removeEventListener('mouseleave', handleLeave);
       window.removeEventListener('blur', handleLeave);
-      window.cancelAnimationFrame(rafId);
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+      }
     };
-  }, [reducedMotion]);
+  }, [enabled]);
 
   if (!enabled) return null;
 
   return (
     <div
-      ref={wrapperRef}
+      ref={spotlightRef}
+      data-testid="cursor-glow"
+      data-cursor-x="-100.0"
+      data-cursor-y="-100.0"
       aria-hidden="true"
       style={{ opacity: 0 }}
-      className="pointer-events-none fixed inset-0 z-[70] hidden transition-opacity duration-150 lg:block"
-    >
-      <div
-        ref={ringRef}
-        data-testid="custom-cursor-ring"
-        data-interactive="false"
-        className="fixed top-0 left-0 h-8 w-8 rounded-full border border-[#D4AF37]/45 bg-transparent transition-[border-color,background-color,box-shadow] duration-200 will-change-transform"
-      />
-      <div
-        ref={dotRef}
-        data-testid="custom-cursor-dot"
-        className="fixed top-0 left-0 h-1.5 w-1.5 rounded-full bg-[#F7E29C] shadow-[0_0_12px_rgba(247,226,156,0.95)] will-change-transform"
-      />
-    </div>
+      className="pointer-events-none fixed inset-0 z-[35] transition-opacity duration-150"
+    />
   );
 };
